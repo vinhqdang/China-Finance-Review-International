@@ -28,7 +28,7 @@ Du, Y.D., Liu, Q. and Rhee, S.G. (2009), “An analysis of the magnet effect und
 
 Feng, W., Lau, W.Y. and Goh, L.T. (2026), “Price Limit Expansion and Stock Market Quality: Evidence From the Growth Enterprise Market of Shenzhen Stock Exchange”, *SAGE Open*, Vol. 16 No. 4, 21582440261508168, doi: 10.1177/21582440261508168.
 
-French, K.R. and Roll, R. (1986), “Stock return variances”, *Journal of Financial Economics*, Vol. 17 No. 1, pp. 5-26, doi: 10.1016/0304-405x(86)90004-8.
+French, K.R. and Roll, R. (1986), “Stock return variances: The arrival of information and the reaction of traders”, *Journal of Financial Economics*, Vol. 17 No. 1, pp. 5-26, doi: 10.1016/0304-405x(86)90004-8.
 
 Greenwald, B.C. and Stein, J.C. (1991), “Transactional Risk, Market Crashes, and the Role of Circuit Breakers”, *The Journal of Business*, Vol. 64 No. 4, pp. 443-462, doi: 10.1086/296547.
 
@@ -37,6 +37,8 @@ Ho, D.E., Imai, K., King, G. and Stuart, E.A. (2007), “Matching as Nonparametr
 Hsieh, P.H., Kim, Y.H. and Yang, J.J. (2009), “The magnet effect of price limits: A logit approach”, *Journal of Empirical Finance*, Vol. 16 No. 5, pp. 830-837, doi: 10.1016/j.jempfin.2009.06.002.
 
 Hsieh, T.Y., Chiao, C.H. and Lin, C.F. (2025), “The Impacts of Widening the Price Limit: Information Transmission, Price Errors, and the Lead-Lag Relationship”, *SAGE Open*, Vol. 15 No. 4, 21582440251367806, doi: 10.1177/21582440251367806.
+
+Huang, Y.S., Fu, T.W. and Ke, M.C. (2001), “Daily price limits and stock price behavior: evidence from the Taiwan stock exchange”, *International Review of Economics & Finance*, Vol. 10 No. 3, pp. 263-288, doi: 10.1016/s1059-0560(00)00082-4.
 
 Jia, S., An, Y., Yang, L. and Zhou, F. (2024), “Price limit relaxation and stock price crash risk: Evidence from China”, *Finance Research Letters*, Vol. 59, 104715, doi: 10.1016/j.frl.2023.104715.
 
@@ -50,6 +52,8 @@ Kim, W. and Jun, S. (2019), “Effects of a price limit change on market stabili
 
 Lee, C.M.C., Qu, Y. and Shen, T. (2023), “Gate Fees: The Pervasive Effect of IPO Restrictions on Chinese Equity Markets”, *Review of Finance*, Vol. 27 No. 3, pp. 809-849, doi: 10.1093/rof/rfac044.
 
+Lee, J.H., Su, X. and Yoo, J. (2021), “Price Limit Expansion and Volatility: A Theoretical Perspective”, *Asia-Pacific Journal of Financial Studies*, Vol. 50 No. 3, pp. 271-287, doi: 10.1111/ajfs.12328.
+
 Lehmann, B.N. (1989), “Commentary: Volatility, price resolution, and the effectiveness of price limits”, *Journal of Financial Services Research*, Vol. 3 No. 2-3, pp. 205-209, doi: 10.1007/bf00122802.
 
 Liu, J., Stambaugh, R.F. and Yuan, Y. (2019), “Size and value in China”, *Journal of Financial Economics*, Vol. 134 No. 1, pp. 48-69, doi: 10.1016/j.jfineco.2019.03.008.
@@ -60,7 +64,7 @@ Luo, Y., Ren, H. and Yang, H. (2024), “Price limits, informed trading, and inf
 
 Ma, Y., Qian, W. and Luan, Z. (2021), “Could increasing price limits reduce up limit herding? Evidence from China's capital market reform”, *Finance Research Letters*, Vol. 42, 101909, doi: 10.1016/j.frl.2020.101909.
 
-MacKinnon, J.G. and Webb, M.D. (2018), “The wild bootstrap for few (treated) clusters”, *The Econometrics Journal*, Vol. 21 No. 2, pp. 114-135, doi: 10.1111/ectj.12107.
+MacKinnon, J.G. and Webb, M.D. (2020), “Randomization inference for difference-in-differences with few treated clusters”, *Journal of Econometrics*, Vol. 218 No. 2, pp. 435-450, doi: 10.1016/j.jeconom.2020.04.024.
 
 Olden, A. and Møen, J. (2022), “The triple difference estimator”, *The Econometrics Journal*, Vol. 25 No. 3, pp. 531-553, doi: 10.1093/ectj/utac010.
 
@@ -70,11 +74,19 @@ Phylaktis, K., Kavussanos, M. and Manalis, G. (1999), “Price Limits and Stock 
 
 Qi, B. (2023), “Effectiveness of price limits: Evidence from China’s ChiNext market”, *PLoS ONE*, Vol. 18 No. 6, e0287548, doi: 10.1371/journal.pone.0287548.
 
+Rambachan, A. and Roth, J. (2023), “A More Credible Approach to Parallel Trends”, *The Review of Economic Studies*, Vol. 90 No. 5, pp. 2555-2591, doi: 10.1093/restud/rdad018.
+
 Roth, J. (2022), “Pretest with Caution: Event-Study Estimates after Testing for Parallel Trends”, *American Economic Review: Insights*, Vol. 4 No. 3, pp. 305-322, doi: 10.1257/aeri.20210236.
 
 Seasholes, M.S. and Wu, G. (2007), “Predictable behavior, profits, and attention”, *Journal of Empirical Finance*, Vol. 14 No. 5, pp. 590-610, doi: 10.1016/j.jempfin.2007.03.002.
 
+Shanghai Stock Exchange (2025), “Public consultation on adjusting the price limit of main-board risk-warning stocks” (in Chinese), 27 June, available at: https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20250627_10783267.shtml (accessed 25 December 2026).
+
 Shanghai Stock Exchange (2026), “Revised trading rules of the Shanghai Stock Exchange released” (in Chinese), 24 April, available at: https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20260424_10816474.shtml (accessed 25 December 2026).
+
+Shenzhen Stock Exchange (2026a), “Notice on issuing the Shenzhen Stock Exchange Trading Rules (2026 revision)” (in Chinese), 24 April, available at: https://www.szse.cn/lawrules/rule/trade/current/t20260424_620190.html (accessed 25 December 2026).
+
+Shenzhen Stock Exchange (2026b), “Notice on issuing the guide on trading on the risk-warning board (2026 revision)” (in Chinese), 30 June, available at: https://www.szse.cn/lawrules/service/member/t20260630_621404.html (accessed 25 December 2026).
 
 Subrahmanyam, A. (1994), “Circuit Breakers and Market Volatility: A Theoretical Perspective”, *The Journal of Finance*, Vol. 49 No. 1, pp. 237-254, doi: 10.1111/j.1540-6261.1994.tb04427.x.
 
@@ -93,3 +105,4 @@ Wong, K.M., Kong, X.W. and Li, M. (2020), “The magnet effect of circuit breake
 Zhang, X., Li, X., Hao, J. and Li, P. (2023), “Price limit change and magnet effect: The role of investor attention”, *Finance Research Letters*, Vol. 53, 103577, doi: 10.1016/j.frl.2022.103577.
 
 Zhang, X., Wang, Z., Hao, J. and He, F. (2022), “Price limit and stock market quality: Evidence from a quasi-natural experiment in the Chinese stock market”, *Pacific-Basin Finance Journal*, Vol. 74, 101778, doi: 10.1016/j.pacfin.2022.101778.
+

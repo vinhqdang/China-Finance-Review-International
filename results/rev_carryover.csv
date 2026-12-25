@@ -1,0 +1,65 @@
+table,spec,outcome,term,coef,se,t,p,N,n_stocks,n_dates,n_input,singletons_dropped,year,group,period
+A3 main,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",c1,st_main_post,-0.43091124958195676,0.05189424076138823,-8.303643010470154,8.215650382226158e-15,285655,1260.0,235.0,285655.0,0.0,2026,,
+A3 main,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",c2,st_main_post,-0.373400638059157,0.059496435323697014,-6.276016975262956,1.668165605650529e-09,285655,1260.0,235.0,285655.0,0.0,2026,,
+A3 raw check,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",c1_raw,st_main_post,-0.3614373696426825,0.07047657997563181,-5.128474874456936,6.124667737417155e-07,285655,1260.0,235.0,285655.0,0.0,2026,,
+A3 raw check,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",c2_raw,st_main_post,-0.3042172881519268,0.0778782214870864,-3.9063204364826367,0.00012267982889091478,285655,1260.0,235.0,285655.0,0.0,2026,,
+A3 up/down,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",c1_up,st_main_post,-0.1900107796539392,0.030110868342277282,-6.310371972473269,1.3804273280015877e-09,285655,1260.0,235.0,285655.0,0.0,2026,,
+A3 up/down,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",c1_dn,st_main_post,-0.24090046992801764,0.04356200366399587,-5.530059447819261,8.533101092389472e-08,285655,1260.0,235.0,285655.0,0.0,2026,,
+A3 up/down,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",c2_up,st_main_post,-0.1414256186927546,0.03785108126796873,-3.7363693177355874,0.00023464654031601917,285655,1260.0,235.0,285655.0,0.0,2026,,
+A3 up/down,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",c2_dn,st_main_post,-0.2319750193664023,0.04918509697446771,-4.716368039018445,4.128135872027983e-06,285655,1260.0,235.0,285655.0,0.0,2026,,
+A3 check: drop 10 Apr-3 Jul,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",c1,st_main_post,-0.2630107977242042,0.04436476897379372,-5.928370727672779,1.5532500396986393e-08,217374,1260.0,179.0,217374.0,0.0,2026,,
+A3 check: drop 10 Apr-3 Jul,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",c2,st_main_post,-0.18445998342638892,0.05908115117034779,-3.1221460613476917,0.002095726254837338,217374,1260.0,179.0,217374.0,0.0,2026,,
+A3 check: stocks warned since January,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",c1,st_main_post,-0.296621619281279,0.04287016618955316,-6.91906856553221,4.316969004491966e-11,268496,1151.0,235.0,268496.0,0.0,2026,,
+A3 check: stocks warned since January,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",c2,st_main_post,-0.27011401738689017,0.057873107034370395,-4.667349503569447,5.13873319984981e-06,268496,1151.0,235.0,268496.0,0.0,2026,,
+A3 check: t+5 complete-window sample,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",c1,st_main_post,-0.41464913289901606,0.052354060739137676,-7.92009496579588,1.0680345496894006e-13,275134,1260.0,227.0,275134.0,0.0,2026,,
+A3 check: t+5 complete-window sample,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",c2,st_main_post,-0.35779465626653884,0.06002776446982365,-5.960486108830599,9.578950521671459e-09,275134,1260.0,227.0,275134.0,0.0,2026,,
+A3 placebo 2025,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2025",c1,st_main_post,-0.08641664058241479,0.06020779367043887,-1.4353065494383674,0.1525407723528025,237513,1056.0,234.0,237513.0,0.0,2025,,
+A3 placebo 2025,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2025",c2,st_main_post,-0.05345019257722053,0.07157893924316037,-0.7467307163584138,0.4559789445647393,237513,1056.0,234.0,237513.0,0.0,2025,,
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",c1,mean,-0.027407001807885138,,,,34020,,,,,2026,GC,pre
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",c2,mean,-0.07542457236626127,,,,34020,,,,,2026,GC,pre
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",event,mean,0.11716637272192827,,,,34020,,,,,2026,GC,pre
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",c1,mean,-0.016524572558664536,,,,33790,,,,,2026,GC,post
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",c2,mean,-0.06833586070694941,,,,33790,,,,,2026,GC,post
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",event,mean,0.14279372595442438,,,,33790,,,,,2026,GC,post
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",c1,mean,0.01400535576447305,,,,4630,,,,,2026,GT,pre
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",c2,mean,0.013844687176158417,,,,4630,,,,,2026,GT,pre
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",event,mean,0.13131749460043196,,,,4630,,,,,2026,GT,pre
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",c1,mean,0.00541607726342563,,,,6497,,,,,2026,GT,post
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",c2,mean,-0.0273925511341996,,,,6497,,,,,2026,GT,post
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",event,mean,0.14206556872402648,,,,6497,,,,,2026,GT,post
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",c1,mean,0.01546262428393823,,,,89271,,,,,2026,MC,pre
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",c2,mean,-0.017262159213681075,,,,89271,,,,,2026,MC,pre
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",event,mean,0.09392747924858016,,,,89271,,,,,2026,MC,pre
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",c1,mean,0.040469500531185344,,,,88541,,,,,2026,MC,post
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",c2,mean,0.008431382296778943,,,,88541,,,,,2026,MC,post
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",event,mean,0.09703978947606194,,,,88541,,,,,2026,MC,post
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",c1,mean,0.4868169534584101,,,,11773,,,,,2026,MT,pre
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",c2,mean,0.45983533057722625,,,,11773,,,,,2026,MT,pre
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",event,mean,0.22296780769557462,,,,11773,,,,,2026,MT,pre
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",c1,mean,0.06564878590162802,,,,17133,,,,,2026,MT,post
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",c2,mean,0.0637415539099101,,,,17133,,,,,2026,MT,post
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2026",event,mean,0.12618922547131267,,,,17133,,,,,2026,MT,post
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2025",c1,mean,-0.028293586455603967,,,,26941,,,,,2025,GC,pre
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2025",c2,mean,-0.003999314554705534,,,,26941,,,,,2025,GC,pre
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2025",event,mean,0.10671467280353365,,,,26941,,,,,2025,GC,pre
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2025",c1,mean,-0.012468643218936483,,,,26589,,,,,2025,GC,post
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2025",c2,mean,-0.03444526673774663,,,,26589,,,,,2025,GC,post
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2025",event,mean,0.06972808304185941,,,,26589,,,,,2025,GC,post
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2025",c1,mean,0.022314409004786956,,,,3433,,,,,2025,GT,pre
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2025",c2,mean,0.03493436179061745,,,,3433,,,,,2025,GT,pre
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2025",event,mean,0.10632100203903291,,,,3433,,,,,2025,GT,pre
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2025",c1,mean,0.003238874411294646,,,,5056,,,,,2025,GT,post
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2025",c2,mean,-0.026151445330292244,,,,5056,,,,,2025,GT,post
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2025",event,mean,0.09098101265822785,,,,5056,,,,,2025,GT,post
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2025",c1,mean,0.07232966938881095,,,,76344,,,,,2025,MC,pre
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2025",c2,mean,0.07595905011590798,,,,76344,,,,,2025,MC,pre
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2025",event,mean,0.09385151419888924,,,,76344,,,,,2025,MC,pre
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2025",c1,mean,0.048813029486985425,,,,75028,,,,,2025,MC,post
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2025",c2,mean,0.018095579683613684,,,,75028,,,,,2025,MC,post
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2025",event,mean,0.07683798048728474,,,,75028,,,,,2025,MC,post
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2025",c1,mean,0.43014325230708444,,,,9893,,,,,2025,MT,pre
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2025",c2,mean,0.40687303273903963,,,,9893,,,,,2025,MT,pre
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2025",event,mean,0.18983119377337512,,,,9893,,,,,2025,MT,pre
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2025",c1,mean,0.28779334296123255,,,,14229,,,,,2025,MT,post
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2025",c2,mean,0.27387828394974273,,,,14229,,,,,2025,MT,post
+A3 descriptive,"Model A, stock-days with bar on t+1 in same period, t+1 not ex-date, 2025",event,mean,0.13746573898376555,,,,14229,,,,,2025,MT,post

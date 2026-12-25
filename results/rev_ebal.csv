@@ -1,0 +1,11 @@
+section,outcome,sample,weights,term,coef,se,p,N,n_stocks,n_dates,market,treated_group,control_group,spec,full_constraints_gap_sd_units,full_constraints_max_abs_SMD_4vars,converged,max_gap_sd_units,max_abs_SMD_after_weighting_4vars,VR_lnmv,VR_lnprice,ESS_controls,n_treated,n_controls,max_weight,min_weight
+regression,y_on_w,eligible pool,none,st_main_post,-1.3329953079413002,0.2331918824725147,3.420981919965982e-08,137526.0,5000.0,227.0,,,,,,,,,,,,,,,,
+regression,y_on_w,eligible pool,entropy,st_main_post,-1.5722962536969192,0.28002294186525917,5.7417728571707016e-08,137526.0,5000.0,227.0,,,,,,,,,,,,,,,,
+regression,C1,eligible pool,none,st_main_post,-0.4293053587738035,0.052795488682560864,2.4646951146678475e-14,1174068.0,5062.0,235.0,,,,,,,,,,,,,,,,
+regression,C1,eligible pool,entropy,st_main_post,-0.43410151974934447,0.051909420089092224,5.551115123125783e-15,1174068.0,5062.0,235.0,,,,,,,,,,,,,,,,
+regression,C2,eligible pool,none,st_main_post,-0.3636836289715198,0.06069977197825912,7.789490386045372e-09,1174068.0,5062.0,235.0,,,,,,,,,,,,,,,,
+regression,C2,eligible pool,entropy,st_main_post,-0.3972647391556638,0.06244623906654518,1.0389398230614688e-09,1174068.0,5062.0,235.0,,,,,,,,,,,,,,,,
+regression,range_w,eligible pool,none,st_main_post,0.6045814635200792,0.19902745566876956,0.0026521143555071625,1189006.0,5062.0,237.0,,,,,,,,,,,,,,,,
+regression,range_w,eligible pool,entropy,st_main_post,0.332974972164838,0.22167014149103834,0.13440316308775202,1189006.0,5062.0,237.0,,,,,,,,,,,,,,,,
+weights_diagnostic,,,,,,,,,,,main,MT,MC,means + variances of lnmv and lnprice,7.435227002735005e-11,1.3449463442748445e-10,True,7.435227002735005e-11,1.3449463442748445e-10,0.9999999993193353,1.0000000000616354,225.66996533606059,152.0,2947.0,59.00088865013712,7.122868358556709e-07
+weights_diagnostic,,,,,,,,,,,growth,GT,GC,means + variances of lnmv and lnprice,4.427320337137921e-10,5.033600653331277e-10,False,4.427320337137921e-10,5.033600653331277e-10,0.9999999995526941,0.9999999998042395,107.81835235662024,58.0,1905.0,135.2707161704152,0.00032681654215105914

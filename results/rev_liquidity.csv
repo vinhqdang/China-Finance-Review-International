@@ -1,0 +1,4 @@
+outcome,method,term,coef,se,p,N,n_stocks,n_dates
+"zero_ret (indicator, ret == 0)",Model A (LPM),st_main_post,0.00873726325342315,0.005304080032788737,0.10083292988294024,288945,1260,237
+"amihud_w_nz (winsorised Amihud, zeros kept)","Poisson (fepois), Model A FE",st_main_post,-0.14059028361457315,0.06639914214786892,0.03423007771490627,288945,1260,237
+locked (high = low = limit price),Model A (LPM),st_main_post,-0.043649346405664466,0.00852230394773678,6.286770442009981e-07,288287,1260,237

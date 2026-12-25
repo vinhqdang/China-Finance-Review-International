@@ -568,6 +568,18 @@ def main():
     print(f"regressions.csv rows: {len(reg)}; errors: {len(ERRORS)}")
 
 
+def fixed_limit_hits(d: pd.DataFrame) -> pd.DataFrame:
+    """Placebo years: close-at-limit flags hit_up / hit_dn under the pre-reform limits (MT 5%)."""
+    d = d.copy()
+    pct = np.where(d["group"].eq("MT"), 5, np.where(d["market"].eq("MAIN"), 10, 20))
+    pc = np.round(d["prev_close"].values * 100).astype(np.int64)
+    ex = d["exdate"].astype(bool).values
+    for col, sign in (("hit_up", 1), ("hit_dn", -1)):
+        lim = (pc * (100 + sign * pct) + 50) // 100 / 100.0
+        d[col] = np.where(ex, np.nan, (np.abs(d["close"].values - lim) < 1e-9).astype(float))
+    return d
+
+
 def fixed_limit_flags(d: pd.DataFrame) -> pd.DataFrame:
     """Placebo-only supplement: touch and limit-close flags with the pre-reform limits throughout
     (MT 5%, MC 10%, growth 20%). No limit change happened in 2025, so the pseudo-event rule in the panel

@@ -1,0 +1,9 @@
+group,year,season,titled_codes,first_per_season,valid_stamp,dropped_before_reform,events_after_drop,no_panel_day0,day0_exdate,usable_day0,usable_on1,usable_window,plan_usable_day0,diff_vs_plan
+MT,2025,Jan,126,126,126,0,126,70,0,56,56,56,56,0
+MT,2025,Jul,114,114,114,0,114,3,1,110,109,109,111,-1
+MT,2026,Jan,141,141,141,0,141,74,0,67,67,67,67,0
+MT,2026,Jul,125,125,125,1,124,0,0,124,124,122,125,-1
+MC,2025,Jan,436,436,436,0,436,0,0,436,436,436,436,0
+MC,2025,Jul,400,400,400,2,398,1,1,396,395,392,399,-3
+MC,2026,Jan,485,485,485,0,485,0,0,485,484,484,485,0
+MC,2026,Jul,459,459,459,2,457,1,1,455,452,448,458,-3

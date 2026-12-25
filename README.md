@@ -4,12 +4,12 @@ Price limits for risk-warning stocks: the 6 July 2026 widening from 5% to 10% on
 
 ## Contents
 - `manuscript/` – anonymised manuscript and title page (Word), text sources and `build.py`
-- `docs/` – research design (recorded before estimation) and implementation notes
+- `docs/` – research design (recorded before estimation), implementation notes and the plan for analyses added after review
 - `code/` – data download, panel construction, analysis and figures
 - `results/` – result tables (CSV) and figures
 - `data/` – derived lists (risk-warning spells, matched groups). Market data are not stored; the scripts download them.
 
-The manuscript notes where the analysis departs from, or adds to, the design.
+The manuscript notes where the analysis departs from, or adds to, the design. Files in `results/` beginning `rev_` are the later, exploratory analyses; the cross-year checks in `14_years.py` were added after the 2024 placebo result was seen.
 
 ## Reproduce
 Python 3 with pandas, numpy, scipy, pyfixest, pyarrow, matplotlib, python-docx; pandoc for the Word files. Run from the repository root:
@@ -23,6 +23,13 @@ python code/05_analysis.py
 python code/06_exploratory.py
 python code/07_figures.py
 (cd code && python 08_h3_composition.py)
+python code/09_decomposition.py
+python code/10_eventstudy.py        # needs R with HonestDiD 0.2.6, see the file header
+python code/11_placebo2024.py
+python code/12_robust.py
+python code/13_earnings.py
+python code/14_years.py
+python code/15_figure_years.py
 python manuscript/build.py
 ```
 

@@ -1,0 +1,3 @@
+table,spec,outcome,term,coef,se,t,p,N,n_stocks,n_dates,n_input,singletons_dropped,year
+A2 Model A on limit-close events,"Model A, events closing at the applicable limit",y_on_w,st_main_post,6.162628992966834,3.182246413547183,1.9365656181532094,0.05404523941383044,7630,988,227,7925,295,2026
+A2 Model A on limit-close events,"Model A, events closing at the applicable limit",y_on,st_main_post,7.455608221397311,4.8268590714002775,1.5446086390988063,0.12384004676367666,7630,988,227,7925,295,2026

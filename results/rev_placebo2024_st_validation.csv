@@ -1,0 +1,17 @@
+check,metric,value,count_or_note
+a,"ST main-board stock-days 2 Jan - 5 Jul 2024 (ex-dates, delisting days, gaps excluded)",12430.0,
+a,share of pre-freeze ST days with |ret| > 5.5%,0.003379,42
+a,share of pre-freeze ST days with 5.0% < |ret| <= 5.5%,0.15897,1976
+a,share of pre-freeze ST days with close beyond the 5% limit (rounded),0.0,0
+a,share of pre-freeze ST days with close exactly at the 5% limit,0.330008,4102
+a,"ST main-board stock-days 2 Jan - 24 Dec 2024 (whole year, 5% limit)",23344.0,
+a,share of whole-year ST days with |ret| > 5.5%,0.001971,46
+a,share of whole-year ST days with close beyond the 5% limit,0.0,0
+b,non-ST main-board stock-days 2024 (first 60 bars dropped),724949.0,
+b,share of non-ST days with |ret| > 10.5%,1.4e-05,10
+c,main-board ST stocks on 5 Jul 2024 (total),99.0,expected ~94
+c,"  Shanghai (600,601,603,605)",43.0,
+c,"  Shenzhen (000,001,002,003)",56.0,
+c,"growth-group ST stocks on 5 Jul 2024 (total, incl. 688/689 STAR)",28.0,expected ~25
+c,  of which STAR (688/689),1.0,
+info,"main-board stock-days with a gap in bars (not the previous trading day), excluded",227.0,

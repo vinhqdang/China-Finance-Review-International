@@ -1,0 +1,9 @@
+group,period,stock_days,stocks,limit_closes
+GC,post,16069,140,210.0
+GC,pre,17075,140,192.0
+GT,post,2873,25,31.0
+GT,pre,2149,28,72.0
+MC,post,56496,493,2800.0
+MC,pre,60279,495,2401.0
+MT,post,10688,99,2540.0
+MT,pre,8652,99,2841.0

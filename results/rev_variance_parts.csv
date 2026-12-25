@@ -1,0 +1,109 @@
+table,spec,outcome,term,coef,se,t,p,N,n_stocks,n_dates,n_input,singletons_dropped,year,group,period
+A4 variance share,"Model A on stock x period variance parts, 2026",c3,st_main_post,-0.030426875605667373,0.03502569528953383,-0.8687015447987224,0.3851774198829532,2498.0,1260.0,2.0,2509.0,11.0,2026,,
+A4 variance share,"Model A on stock x period variance parts, 2026",ln_v_on,st_main_post,-0.09144485366269021,0.2169009665584775,-0.4215972621681991,0.6733916101000217,2498.0,1260.0,2.0,2509.0,11.0,2026,,
+A4 variance share,"Model A on stock x period variance parts, 2026",ln_v_id,st_main_post,0.16217718072094225,0.09309599439143146,1.7420425205304968,0.08174735932454524,2498.0,1260.0,2.0,2509.0,11.0,2026,,
+A4 variance share,"Model A on stock x period variance parts, 2026",cov_share,st_main_post,0.05619246056254277,0.023537736738852313,2.3873349075992207,0.017119155806768704,2498.0,1260.0,2.0,2509.0,11.0,2026,,
+A4 variance share,"Model A on stock x period variance parts, 2026",ln_v_cc,st_main_post,0.2220886777727166,0.11326942435293219,1.9607116310639874,0.0501348250154372,2498.0,1260.0,2.0,2509.0,11.0,2026,,
+A4 identity check,,v_cc - (v_on + v_id + 2cov),max abs,1.7763568394002505e-14,,,,,,,,,2026,,
+A4 variance share (2025 placebo),"Model A on stock x period variance parts, 2025",c3,st_main_post,0.10708881238310812,0.043104073847818294,2.4844243901676686,0.013131815363222943,2092.0,1055.0,2.0,2101.0,9.0,2025,,
+A4 variance share (2025 placebo),"Model A on stock x period variance parts, 2025",ln_v_on,st_main_post,0.15106589653504798,0.25526849928699824,0.5917921598512814,0.5541177761410592,2092.0,1055.0,2.0,2101.0,9.0,2025,,
+A4 variance share (2025 placebo),"Model A on stock x period variance parts, 2025",ln_v_id,st_main_post,-0.40289333883310396,0.10615328320303909,-3.795392160056802,0.0001558827109362504,2092.0,1055.0,2.0,2101.0,9.0,2025,,
+A4 variance share (2025 placebo),"Model A on stock x period variance parts, 2025",cov_share,st_main_post,-0.03688807583637103,0.037679494890411024,-0.978996028042791,0.32780852641922253,2092.0,1055.0,2.0,2101.0,9.0,2025,,
+A4 variance share (2025 placebo),"Model A on stock x period variance parts, 2025",ln_v_cc,st_main_post,-0.20678928201695365,0.13883685858311365,-1.4894408021567327,0.13667306182784356,2092.0,1055.0,2.0,2101.0,9.0,2025,,
+A4 identity check,,v_cc - (v_on + v_id + 2cov),max abs,1.4210854715202004e-14,,,,,,,,,2025,,
+A4 descriptive,,v_on,mean,2.1229737015646863,,,,290.0,,,,,2026,GC,pre
+A4 descriptive,,v_id,mean,10.451240839915629,,,,290.0,,,,,2026,GC,pre
+A4 descriptive,,cov,mean,-0.03655152778836229,,,,290.0,,,,,2026,GC,pre
+A4 descriptive,,c3,mean,0.1572423166339095,,,,290.0,,,,,2026,GC,pre
+A4 descriptive,,cov_share,mean,0.002178131676419175,,,,290.0,,,,,2026,GC,pre
+A4 descriptive,,n_days,mean,118.7,,,,290.0,,,,,2026,GC,pre
+A4 descriptive,,v_on,mean,2.249399179273184,,,,290.0,,,,,2026,GC,post
+A4 descriptive,,v_id,mean,13.156210729546489,,,,290.0,,,,,2026,GC,post
+A4 descriptive,,cov,mean,-0.46377403751592355,,,,290.0,,,,,2026,GC,post
+A4 descriptive,,c3,mean,0.13588172045049732,,,,290.0,,,,,2026,GC,post
+A4 descriptive,,cov_share,mean,-0.06231636703860896,,,,290.0,,,,,2026,GC,post
+A4 descriptive,,n_days,mean,117.71034482758621,,,,290.0,,,,,2026,GC,post
+A4 descriptive,,v_on,mean,8.579050133017082,,,,53.0,,,,,2026,GT,pre
+A4 descriptive,,v_id,mean,12.208355279249568,,,,53.0,,,,,2026,GT,pre
+A4 descriptive,,cov,mean,-0.31872230147592295,,,,53.0,,,,,2026,GT,pre
+A4 descriptive,,c3,mean,0.29024977267658836,,,,53.0,,,,,2026,GT,pre
+A4 descriptive,,cov_share,mean,-0.006191343248352631,,,,53.0,,,,,2026,GT,pre
+A4 descriptive,,n_days,mean,87.16981132075472,,,,53.0,,,,,2026,GT,pre
+A4 descriptive,,v_on,mean,3.5447395604364345,,,,57.0,,,,,2026,GT,post
+A4 descriptive,,v_id,mean,15.038721004499541,,,,57.0,,,,,2026,GT,post
+A4 descriptive,,cov,mean,-0.4176504126909022,,,,57.0,,,,,2026,GT,post
+A4 descriptive,,c3,mean,0.16645419504883407,,,,57.0,,,,,2026,GT,post
+A4 descriptive,,cov_share,mean,-0.05320492891892663,,,,57.0,,,,,2026,GT,post
+A4 descriptive,,n_days,mean,115.24561403508773,,,,57.0,,,,,2026,GT,post
+A4 descriptive,,v_on,mean,1.6663273251661166,,,,760.0,,,,,2026,MC,pre
+A4 descriptive,,v_id,mean,7.828787526393458,,,,760.0,,,,,2026,MC,pre
+A4 descriptive,,cov,mean,-0.195954589758965,,,,760.0,,,,,2026,MC,pre
+A4 descriptive,,c3,mean,0.15772607069856123,,,,760.0,,,,,2026,MC,pre
+A4 descriptive,,cov_share,mean,-0.019108410876242727,,,,760.0,,,,,2026,MC,pre
+A4 descriptive,,n_days,mean,118.87763157894737,,,,760.0,,,,,2026,MC,pre
+A4 descriptive,,v_on,mean,1.9462440112607444,,,,760.0,,,,,2026,MC,post
+A4 descriptive,,v_id,mean,8.450059611574579,,,,760.0,,,,,2026,MC,post
+A4 descriptive,,cov,mean,-0.4545298266001018,,,,760.0,,,,,2026,MC,post
+A4 descriptive,,c3,mean,0.1625358831442761,,,,760.0,,,,,2026,MC,post
+A4 descriptive,,cov_share,mean,-0.07721713562137657,,,,760.0,,,,,2026,MC,post
+A4 descriptive,,n_days,mean,117.75921052631578,,,,760.0,,,,,2026,MC,post
+A4 descriptive,,v_on,mean,4.271324211900605,,,,150.0,,,,,2026,MT,pre
+A4 descriptive,,v_id,mean,7.553079335922415,,,,150.0,,,,,2026,MT,pre
+A4 descriptive,,cov,mean,-0.7961167250751718,,,,150.0,,,,,2026,MT,pre
+A4 descriptive,,c3,mean,0.31455158062750094,,,,150.0,,,,,2026,MT,pre
+A4 descriptive,,cov_share,mean,-0.10357185889384724,,,,150.0,,,,,2026,MT,pre
+A4 descriptive,,n_days,mean,79.42,,,,150.0,,,,,2026,MT,pre
+A4 descriptive,,v_on,mean,2.9137690486721284,,,,149.0,,,,,2026,MT,post
+A4 descriptive,,v_id,mean,9.788085430844161,,,,149.0,,,,,2026,MT,post
+A4 descriptive,,cov,mean,-0.641418781571032,,,,149.0,,,,,2026,MT,post
+A4 descriptive,,c3,mean,0.1951700845977449,,,,149.0,,,,,2026,MT,post
+A4 descriptive,,cov_share,mean,-0.08910696456926023,,,,149.0,,,,,2026,MT,post
+A4 descriptive,,n_days,mean,116.20134228187919,,,,149.0,,,,,2026,MT,post
+A4 descriptive,,v_on,mean,2.4808038000193737,,,,230.0,,,,,2025,GC,pre
+A4 descriptive,,v_id,mean,10.759942333865206,,,,230.0,,,,,2025,GC,pre
+A4 descriptive,,cov,mean,0.5136611793548674,,,,230.0,,,,,2025,GC,pre
+A4 descriptive,,c3,mean,0.1767035162715387,,,,230.0,,,,,2025,GC,pre
+A4 descriptive,,cov_share,mean,0.08762084107174753,,,,230.0,,,,,2025,GC,pre
+A4 descriptive,,n_days,mean,118.53478260869565,,,,230.0,,,,,2025,GC,pre
+A4 descriptive,,v_on,mean,1.466046241103637,,,,230.0,,,,,2025,GC,post
+A4 descriptive,,v_id,mean,7.559227565859435,,,,230.0,,,,,2025,GC,post
+A4 descriptive,,cov,mean,-0.2306913266303479,,,,230.0,,,,,2025,GC,post
+A4 descriptive,,c3,mean,0.15003890352827506,,,,230.0,,,,,2025,GC,post
+A4 descriptive,,cov_share,mean,-0.06268193361502733,,,,230.0,,,,,2025,GC,post
+A4 descriptive,,n_days,mean,116.78260869565217,,,,230.0,,,,,2025,GC,post
+A4 descriptive,,v_on,mean,6.949310000212818,,,,43.0,,,,,2025,GT,pre
+A4 descriptive,,v_id,mean,9.337258188214708,,,,43.0,,,,,2025,GT,pre
+A4 descriptive,,cov,mean,0.002824537786409048,,,,43.0,,,,,2025,GT,pre
+A4 descriptive,,c3,mean,0.3475001058037327,,,,43.0,,,,,2025,GT,pre
+A4 descriptive,,cov_share,mean,0.0070972093371545935,,,,43.0,,,,,2025,GT,pre
+A4 descriptive,,n_days,mean,80.88372093023256,,,,43.0,,,,,2025,GT,pre
+A4 descriptive,,v_on,mean,2.7361756542784565,,,,44.0,,,,,2025,GT,post
+A4 descriptive,,v_id,mean,9.219961825321105,,,,44.0,,,,,2025,GT,post
+A4 descriptive,,cov,mean,-0.027728070966674248,,,,44.0,,,,,2025,GT,post
+A4 descriptive,,c3,mean,0.17454742584004423,,,,44.0,,,,,2025,GT,post
+A4 descriptive,,cov_share,mean,-0.03311003601552434,,,,44.0,,,,,2025,GT,post
+A4 descriptive,,n_days,mean,116.04545454545455,,,,44.0,,,,,2025,GT,post
+A4 descriptive,,v_on,mean,2.461836292654564,,,,650.0,,,,,2025,MC,pre
+A4 descriptive,,v_id,mean,7.4367896174421615,,,,650.0,,,,,2025,MC,pre
+A4 descriptive,,cov,mean,-0.22145958455067785,,,,650.0,,,,,2025,MC,pre
+A4 descriptive,,c3,mean,0.2256541261495203,,,,650.0,,,,,2025,MC,pre
+A4 descriptive,,cov_share,mean,-0.01980026580091937,,,,650.0,,,,,2025,MC,pre
+A4 descriptive,,n_days,mean,118.80153846153846,,,,650.0,,,,,2025,MC,pre
+A4 descriptive,,v_on,mean,1.83902864968012,,,,650.0,,,,,2025,MC,post
+A4 descriptive,,v_id,mean,6.795373496523073,,,,650.0,,,,,2025,MC,post
+A4 descriptive,,cov,mean,-0.39928600224509775,,,,650.0,,,,,2025,MC,post
+A4 descriptive,,c3,mean,0.1842495047308575,,,,650.0,,,,,2025,MC,post
+A4 descriptive,,cov_share,mean,-0.08136482994738412,,,,650.0,,,,,2025,MC,post
+A4 descriptive,,n_days,mean,116.6723076923077,,,,650.0,,,,,2025,MC,post
+A4 descriptive,,v_on,mean,3.4653105100157795,,,,129.0,,,,,2025,MT,pre
+A4 descriptive,,v_id,mean,6.275609257081309,,,,129.0,,,,,2025,MT,pre
+A4 descriptive,,cov,mean,-0.7600047836821121,,,,129.0,,,,,2025,MT,pre
+A4 descriptive,,c3,mean,0.34243061391919677,,,,129.0,,,,,2025,MT,pre
+A4 descriptive,,cov_share,mean,-0.13494805195556736,,,,129.0,,,,,2025,MT,pre
+A4 descriptive,,n_days,mean,77.68992248062015,,,,129.0,,,,,2025,MT,pre
+A4 descriptive,,v_on,mean,2.3926776129613443,,,,125.0,,,,,2025,MT,post
+A4 descriptive,,v_id,mean,5.3081825960655316,,,,125.0,,,,,2025,MT,post
+A4 descriptive,,cov,mean,-0.5105014506527353,,,,125.0,,,,,2025,MT,post
+A4 descriptive,,c3,mean,0.2622701186111957,,,,125.0,,,,,2025,MT,post
+A4 descriptive,,cov_share,mean,-0.11863197440535875,,,,125.0,,,,,2025,MT,post
+A4 descriptive,,n_days,mean,115.16,,,,125.0,,,,,2025,MT,post

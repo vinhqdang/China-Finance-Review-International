@@ -1,0 +1,269 @@
+table,spec,outcome,term,coef,se,t,p,N,n_stocks,n_dates,n_input,singletons_dropped,year,group,period
+A4 ln VR and ACF,"Model A on stock x period variance parts, 2026",lnvr_k2,st_main_post,-0.10576495610786903,0.028843514314028623,-3.666854009409946,0.0002558790764635166,2498.0,1249.0,2.0,2498.0,0.0,2026.0,,
+A4 ln VR and ACF,"Model A on stock x period variance parts, 2026",lnvr_k3,st_main_post,-0.1993609481398369,0.048042989203954466,-4.149636636752555,3.5557119355766886e-05,2498.0,1249.0,2.0,2498.0,0.0,2026.0,,
+A4 ln VR and ACF,"Model A on stock x period variance parts, 2026",lnvr_k5,st_main_post,-0.25925526852374126,0.0700548091988308,-3.700749049046988,0.000224326884650905,2498.0,1249.0,2.0,2498.0,0.0,2026.0,,
+A4 ln VR and ACF,"Model A on stock x period variance parts, 2026",lnvr_k10,st_main_post,-0.4200175026654318,0.11859335060430953,-3.541661488820174,0.000412268012146777,2498.0,1249.0,2.0,2498.0,0.0,2026.0,,
+A4 ln VR and ACF,"Model A on stock x period variance parts, 2026",lnvr_k20,st_main_post,-0.4185067397867798,0.16271723400674812,-2.5719877942948792,0.010226501946965394,2498.0,1249.0,2.0,2498.0,0.0,2026.0,,
+A4 ln VR and ACF,"Model A on stock x period variance parts, 2026",acf_lag1,st_main_post,-0.07937902128947308,0.03078289805467299,-2.578672779557315,0.010031773622229512,2498.0,1260.0,2.0,2509.0,11.0,2026.0,,
+A4 ln VR and ACF,"Model A on stock x period variance parts, 2026",acf_lag2,st_main_post,-0.05702296637466584,0.02729862850127383,-2.0888582872214623,0.03692267635999236,2498.0,1260.0,2.0,2509.0,11.0,2026.0,,
+A4 ln VR and ACF,"Model A on stock x period variance parts, 2026",acf_lag5,st_main_post,-0.009758408705597302,0.023414443216330988,-0.41676877026018955,0.6769192190881403,2498.0,1260.0,2.0,2509.0,11.0,2026.0,,
+A4 ln VR and ACF,"Model A on stock x period variance parts, 2026",acf_lag10,st_main_post,-0.023219854667519798,0.020317394891563537,-1.1428559021196885,0.25331761659159047,2498.0,1260.0,2.0,2509.0,11.0,2026.0,,
+A4 code check,,lnvr_k2,beta_k - beta_1 (recomputed),-0.1057649561078691,,,,2498.0,,,,,,,
+A4 code check,,lnvr_k2,ln VR regression coefficient,-0.10576495610786903,,,,2498.0,,,,,,,
+A4 code check,,lnvr_k2,difference (should be 0),6.938893903907228e-17,,,,,,,,,,,
+A4 code check,,lnvar_k2,H2 main in regressions.csv,0.1163237216648474,,,,2498.0,,,,,,,
+A4 code check,,lnvr_k3,beta_k - beta_1 (recomputed),-0.19936094813983699,,,,2498.0,,,,,,,
+A4 code check,,lnvr_k3,ln VR regression coefficient,-0.1993609481398369,,,,2498.0,,,,,,,
+A4 code check,,lnvr_k3,difference (should be 0),8.326672684688674e-17,,,,,,,,,,,
+A4 code check,,lnvar_k3,H2 main in regressions.csv,0.0227277296328795,,,,2498.0,,,,,,,
+A4 code check,,lnvr_k5,beta_k - beta_1 (recomputed),-0.25925526852374137,,,,2498.0,,,,,,,
+A4 code check,,lnvr_k5,ln VR regression coefficient,-0.25925526852374126,,,,2498.0,,,,,,,
+A4 code check,,lnvr_k5,difference (should be 0),1.1102230246251565e-16,,,,,,,,,,,
+A4 code check,,lnvar_k5,H2 main in regressions.csv,-0.0371665907510248,,,,2498.0,,,,,,,
+A4 code check,,lnvr_k10,beta_k - beta_1 (recomputed),-0.4200175026654318,,,,2498.0,,,,,,,
+A4 code check,,lnvr_k10,ln VR regression coefficient,-0.4200175026654318,,,,2498.0,,,,,,,
+A4 code check,,lnvr_k10,difference (should be 0),0.0,,,,,,,,,,,
+A4 code check,,lnvar_k10,H2 main in regressions.csv,-0.1979288248927152,,,,2498.0,,,,,,,
+A4 code check,,lnvr_k20,beta_k - beta_1 (recomputed),-0.41850673978677977,,,,2498.0,,,,,,,
+A4 code check,,lnvr_k20,ln VR regression coefficient,-0.4185067397867798,,,,2498.0,,,,,,,
+A4 code check,,lnvr_k20,difference (should be 0),-5.551115123125783e-17,,,,,,,,,,,
+A4 code check,,lnvar_k20,H2 main in regressions.csv,-0.1964180620140631,,,,2498.0,,,,,,,
+A4 ln VR and ACF (2025 placebo),"Model A on stock x period variance parts, 2025",lnvr_k2,st_main_post,-0.02559028308577279,0.041248611243618734,-0.620391385654994,0.5351354101525163,2092.0,1046.0,2.0,2092.0,0.0,2025.0,,
+A4 ln VR and ACF (2025 placebo),"Model A on stock x period variance parts, 2025",lnvr_k3,st_main_post,-0.1302177964090484,0.05905231082581516,-2.2051261769102983,0.027662430637667157,2092.0,1046.0,2.0,2092.0,0.0,2025.0,,
+A4 ln VR and ACF (2025 placebo),"Model A on stock x period variance parts, 2025",lnvr_k5,st_main_post,-0.2885544101192464,0.07878254084049585,-3.662669508253832,0.0002621144651502316,2092.0,1046.0,2.0,2092.0,0.0,2025.0,,
+A4 ln VR and ACF (2025 placebo),"Model A on stock x period variance parts, 2025",lnvr_k10,st_main_post,-0.45879032637165207,0.108667397153716,-4.221968487224075,2.6325543196925594e-05,2092.0,1046.0,2.0,2092.0,0.0,2025.0,,
+A4 ln VR and ACF (2025 placebo),"Model A on stock x period variance parts, 2025",lnvr_k20,st_main_post,-0.4942215649929132,0.15539905666920012,-3.180338256782142,0.0015143241907675797,2092.0,1046.0,2.0,2092.0,0.0,2025.0,,
+A4 ln VR and ACF (2025 placebo),"Model A on stock x period variance parts, 2025",acf_lag1,st_main_post,0.04949177651667885,0.03559493749900871,1.3904161657274199,0.16469858415258654,2092.0,1055.0,2.0,2101.0,9.0,2025.0,,
+A4 ln VR and ACF (2025 placebo),"Model A on stock x period variance parts, 2025",acf_lag2,st_main_post,-0.08314670006896047,0.032377599655439675,-2.568031631553984,0.010365827652065507,2092.0,1055.0,2.0,2101.0,9.0,2025.0,,
+A4 ln VR and ACF (2025 placebo),"Model A on stock x period variance parts, 2025",acf_lag5,st_main_post,-0.017515125894463086,0.027887331982972798,-0.628067464652313,0.5300969752081259,2092.0,1055.0,2.0,2101.0,9.0,2025.0,,
+A4 ln VR and ACF (2025 placebo),"Model A on stock x period variance parts, 2025",acf_lag10,st_main_post,0.014644576586911519,0.02544329469018058,0.575577053413737,0.5650250120984215,2092.0,1055.0,2.0,2101.0,9.0,2025.0,,
+A4 descriptive,,lnvr_k2,mean,-0.029659958590381,,,,290.0,,,,,2026.0,GC,pre
+A4 descriptive,,lnvr_k3,mean,-0.06314996491207532,,,,290.0,,,,,2026.0,GC,pre
+A4 descriptive,,lnvr_k5,mean,-0.11459901333912732,,,,290.0,,,,,2026.0,GC,pre
+A4 descriptive,,lnvr_k10,mean,-0.2717334294773556,,,,290.0,,,,,2026.0,GC,pre
+A4 descriptive,,lnvr_k20,mean,-0.40673488695279536,,,,290.0,,,,,2026.0,GC,pre
+A4 descriptive,,acf_lag1,mean,-0.019398640305704925,,,,290.0,,,,,2026.0,GC,pre
+A4 descriptive,,acf_lag2,mean,-0.025395659160781486,,,,290.0,,,,,2026.0,GC,pre
+A4 descriptive,,acf_lag5,mean,-0.07881352608914215,,,,290.0,,,,,2026.0,GC,pre
+A4 descriptive,,acf_lag10,mean,0.031363551008209034,,,,290.0,,,,,2026.0,GC,pre
+A4 descriptive,,lnvr_k2,mean,-0.03335194636289733,,,,290.0,,,,,2026.0,GC,post
+A4 descriptive,,lnvr_k3,mean,-0.09417384090372795,,,,290.0,,,,,2026.0,GC,post
+A4 descriptive,,lnvr_k5,mean,-0.0706571409756364,,,,290.0,,,,,2026.0,GC,post
+A4 descriptive,,lnvr_k10,mean,-0.1776071907437244,,,,290.0,,,,,2026.0,GC,post
+A4 descriptive,,lnvr_k20,mean,-0.5187612164438812,,,,290.0,,,,,2026.0,GC,post
+A4 descriptive,,acf_lag1,mean,-0.02882738897281039,,,,290.0,,,,,2026.0,GC,post
+A4 descriptive,,acf_lag2,mean,-0.05572221294270186,,,,290.0,,,,,2026.0,GC,post
+A4 descriptive,,acf_lag5,mean,-0.05578596313268072,,,,290.0,,,,,2026.0,GC,post
+A4 descriptive,,acf_lag10,mean,-0.04004315825844604,,,,290.0,,,,,2026.0,GC,post
+A4 descriptive,,lnvr_k2,mean,0.018242048204003772,,,,52.0,,,,,2026.0,GT,pre
+A4 descriptive,,lnvr_k3,mean,-0.03348563519116433,,,,52.0,,,,,2026.0,GT,pre
+A4 descriptive,,lnvr_k5,mean,-0.18307283479293282,,,,52.0,,,,,2026.0,GT,pre
+A4 descriptive,,lnvr_k10,mean,-0.6103066689168881,,,,52.0,,,,,2026.0,GT,pre
+A4 descriptive,,lnvr_k20,mean,-0.9373294525653241,,,,52.0,,,,,2026.0,GT,pre
+A4 descriptive,,acf_lag1,mean,0.07661015527935999,,,,53.0,,,,,2026.0,GT,pre
+A4 descriptive,,acf_lag2,mean,-0.01539308153936282,,,,53.0,,,,,2026.0,GT,pre
+A4 descriptive,,acf_lag5,mean,-0.064363204743865,,,,53.0,,,,,2026.0,GT,pre
+A4 descriptive,,acf_lag10,mean,0.060371064029232036,,,,53.0,,,,,2026.0,GT,pre
+A4 descriptive,,lnvr_k2,mean,-0.00019467749256004183,,,,52.0,,,,,2026.0,GT,post
+A4 descriptive,,lnvr_k3,mean,-0.02440818055895666,,,,52.0,,,,,2026.0,GT,post
+A4 descriptive,,lnvr_k5,mean,-0.026921819726921366,,,,52.0,,,,,2026.0,GT,post
+A4 descriptive,,lnvr_k10,mean,-0.13314964406711208,,,,52.0,,,,,2026.0,GT,post
+A4 descriptive,,lnvr_k20,mean,-0.4356122300961498,,,,52.0,,,,,2026.0,GT,post
+A4 descriptive,,acf_lag1,mean,0.010370902898425474,,,,57.0,,,,,2026.0,GT,post
+A4 descriptive,,acf_lag2,mean,-0.0057510458095615625,,,,57.0,,,,,2026.0,GT,post
+A4 descriptive,,acf_lag5,mean,-0.0349598474524468,,,,57.0,,,,,2026.0,GT,post
+A4 descriptive,,acf_lag10,mean,-0.0017543827561645696,,,,57.0,,,,,2026.0,GT,post
+A4 descriptive,,lnvr_k2,mean,-0.006108581361909336,,,,760.0,,,,,2026.0,MC,pre
+A4 descriptive,,lnvr_k3,mean,-0.037858799945181335,,,,760.0,,,,,2026.0,MC,pre
+A4 descriptive,,lnvr_k5,mean,-0.10088094356562183,,,,760.0,,,,,2026.0,MC,pre
+A4 descriptive,,lnvr_k10,mean,-0.2585297779975702,,,,760.0,,,,,2026.0,MC,pre
+A4 descriptive,,lnvr_k20,mean,-0.39407342242441884,,,,760.0,,,,,2026.0,MC,pre
+A4 descriptive,,acf_lag1,mean,0.000695656633479459,,,,760.0,,,,,2026.0,MC,pre
+A4 descriptive,,acf_lag2,mean,-0.03275134364401309,,,,760.0,,,,,2026.0,MC,pre
+A4 descriptive,,acf_lag5,mean,-0.0704266805441453,,,,760.0,,,,,2026.0,MC,pre
+A4 descriptive,,acf_lag10,mean,0.01401864016004882,,,,760.0,,,,,2026.0,MC,pre
+A4 descriptive,,lnvr_k2,mean,-0.019719772848227214,,,,760.0,,,,,2026.0,MC,post
+A4 descriptive,,lnvr_k3,mean,-0.05311908837729523,,,,760.0,,,,,2026.0,MC,post
+A4 descriptive,,lnvr_k5,mean,-0.06765609937518866,,,,760.0,,,,,2026.0,MC,post
+A4 descriptive,,lnvr_k10,mean,-0.1880653828830015,,,,760.0,,,,,2026.0,MC,post
+A4 descriptive,,lnvr_k20,mean,-0.40685690781041,,,,760.0,,,,,2026.0,MC,post
+A4 descriptive,,acf_lag1,mean,-0.012868399131778004,,,,760.0,,,,,2026.0,MC,post
+A4 descriptive,,acf_lag2,mean,-0.022661569609669436,,,,760.0,,,,,2026.0,MC,post
+A4 descriptive,,acf_lag5,mean,-0.03448325354196745,,,,760.0,,,,,2026.0,MC,post
+A4 descriptive,,acf_lag10,mean,-0.004401812533411475,,,,760.0,,,,,2026.0,MC,post
+A4 descriptive,,lnvr_k2,mean,0.18150364438596014,,,,147.0,,,,,2026.0,MT,pre
+A4 descriptive,,lnvr_k3,mean,0.22451600069563388,,,,147.0,,,,,2026.0,MT,pre
+A4 descriptive,,lnvr_k5,mean,0.16032271249645388,,,,147.0,,,,,2026.0,MT,pre
+A4 descriptive,,lnvr_k10,mean,-0.08756833414647104,,,,147.0,,,,,2026.0,MT,pre
+A4 descriptive,,lnvr_k20,mean,-0.5452053289194103,,,,147.0,,,,,2026.0,MT,pre
+A4 descriptive,,acf_lag1,mean,0.21663634927498615,,,,150.0,,,,,2026.0,MT,pre
+A4 descriptive,,acf_lag2,mean,0.03875640668156259,,,,150.0,,,,,2026.0,MT,pre
+A4 descriptive,,acf_lag5,mean,-0.06487923904354742,,,,150.0,,,,,2026.0,MT,pre
+A4 descriptive,,acf_lag10,mean,0.012224428561549271,,,,150.0,,,,,2026.0,MT,pre
+A4 descriptive,,lnvr_k2,mean,0.047382758867725784,,,,147.0,,,,,2026.0,MT,post
+A4 descriptive,,lnvr_k3,mean,0.0499960947475434,,,,147.0,,,,,2026.0,MT,post
+A4 descriptive,,lnvr_k5,mean,0.04650143086566632,,,,147.0,,,,,2026.0,MT,post
+A4 descriptive,,lnvr_k10,mean,-0.05409065558118918,,,,147.0,,,,,2026.0,MT,post
+A4 descriptive,,lnvr_k20,mean,-0.36275200213192155,,,,147.0,,,,,2026.0,MT,post
+A4 descriptive,,acf_lag1,mean,0.06256934694750835,,,,149.0,,,,,2026.0,MT,post
+A4 descriptive,,acf_lag2,mean,0.021750843544491687,,,,149.0,,,,,2026.0,MT,post
+A4 descriptive,,acf_lag5,mean,-0.033828513065902455,,,,149.0,,,,,2026.0,MT,post
+A4 descriptive,,acf_lag10,mean,-0.020000876753136138,,,,149.0,,,,,2026.0,MT,post
+A4 descriptive,,vr_k2,mean,0.9763078448096599,,,,290.0,,,,,2026.0,GC,pre
+A4 descriptive,,vr_k3,mean,0.949265737234893,,,,290.0,,,,,2026.0,GC,pre
+A4 descriptive,,vr_k5,mean,0.9101297316017457,,,,290.0,,,,,2026.0,GC,pre
+A4 descriptive,,vr_k10,mean,0.8048967060546501,,,,290.0,,,,,2026.0,GC,pre
+A4 descriptive,,vr_k20,mean,0.7403702650472541,,,,290.0,,,,,2026.0,GC,pre
+A4 descriptive,,vr_k2,mean,0.9717766986373609,,,,290.0,,,,,2026.0,GC,post
+A4 descriptive,,vr_k3,mean,0.9213401507412367,,,,290.0,,,,,2026.0,GC,post
+A4 descriptive,,vr_k5,mean,0.9512188043332225,,,,290.0,,,,,2026.0,GC,post
+A4 descriptive,,vr_k10,mean,0.8774116411752941,,,,290.0,,,,,2026.0,GC,post
+A4 descriptive,,vr_k20,mean,0.6546415503813303,,,,290.0,,,,,2026.0,GC,post
+A4 descriptive,,vr_k2,mean,1.0287962714482766,,,,52.0,,,,,2026.0,GT,pre
+A4 descriptive,,vr_k3,mean,0.989895398037587,,,,52.0,,,,,2026.0,GT,pre
+A4 descriptive,,vr_k5,mean,0.8700253335060606,,,,52.0,,,,,2026.0,GT,pre
+A4 descriptive,,vr_k10,mean,0.6072102496739626,,,,52.0,,,,,2026.0,GT,pre
+A4 descriptive,,vr_k20,mean,0.4790465069502768,,,,52.0,,,,,2026.0,GT,pre
+A4 descriptive,,vr_k2,mean,1.0058497854250668,,,,52.0,,,,,2026.0,GT,post
+A4 descriptive,,vr_k3,mean,0.9894769305709287,,,,52.0,,,,,2026.0,GT,post
+A4 descriptive,,vr_k5,mean,1.0060281129674755,,,,52.0,,,,,2026.0,GT,post
+A4 descriptive,,vr_k10,mean,0.9463654312371941,,,,52.0,,,,,2026.0,GT,post
+A4 descriptive,,vr_k20,mean,0.7771939289189258,,,,52.0,,,,,2026.0,GT,post
+A4 descriptive,,vr_k2,mean,0.999947150008293,,,,760.0,,,,,2026.0,MC,pre
+A4 descriptive,,vr_k3,mean,0.9758836836593344,,,,760.0,,,,,2026.0,MC,pre
+A4 descriptive,,vr_k5,mean,0.9297493004246573,,,,760.0,,,,,2026.0,MC,pre
+A4 descriptive,,vr_k10,mean,0.8227422062824387,,,,760.0,,,,,2026.0,MC,pre
+A4 descriptive,,vr_k20,mean,0.7594373967993587,,,,760.0,,,,,2026.0,MC,pre
+A4 descriptive,,vr_k2,mean,0.9873604247920971,,,,760.0,,,,,2026.0,MC,post
+A4 descriptive,,vr_k3,mean,0.9631749830302128,,,,760.0,,,,,2026.0,MC,post
+A4 descriptive,,vr_k5,mean,0.9610262525577039,,,,760.0,,,,,2026.0,MC,post
+A4 descriptive,,vr_k10,mean,0.8739085752673925,,,,760.0,,,,,2026.0,MC,post
+A4 descriptive,,vr_k20,mean,0.7313380609546463,,,,760.0,,,,,2026.0,MC,post
+A4 descriptive,,vr_k2,mean,1.2078555037572494,,,,147.0,,,,,2026.0,MT,pre
+A4 descriptive,,vr_k3,mean,1.2757402853570088,,,,147.0,,,,,2026.0,MT,pre
+A4 descriptive,,vr_k5,mean,1.2389045539755263,,,,147.0,,,,,2026.0,MT,pre
+A4 descriptive,,vr_k10,mean,1.0753536141037003,,,,147.0,,,,,2026.0,MT,pre
+A4 descriptive,,vr_k20,mean,0.7810125121040159,,,,147.0,,,,,2026.0,MT,pre
+A4 descriptive,,vr_k2,mean,1.0567223676343789,,,,147.0,,,,,2026.0,MT,post
+A4 descriptive,,vr_k3,mean,1.0711426610795574,,,,147.0,,,,,2026.0,MT,post
+A4 descriptive,,vr_k5,mean,1.0864760346192623,,,,147.0,,,,,2026.0,MT,post
+A4 descriptive,,vr_k10,mean,1.010996435725094,,,,147.0,,,,,2026.0,MT,post
+A4 descriptive,,vr_k20,mean,0.7985595370348203,,,,147.0,,,,,2026.0,MT,post
+A4 descriptive,,lnvr_k2,mean,-0.06650325794294569,,,,230.0,,,,,2025.0,GC,pre
+A4 descriptive,,lnvr_k3,mean,-0.144015923472328,,,,230.0,,,,,2025.0,GC,pre
+A4 descriptive,,lnvr_k5,mean,-0.29507672582250605,,,,230.0,,,,,2025.0,GC,pre
+A4 descriptive,,lnvr_k10,mean,-0.42106825966715017,,,,230.0,,,,,2025.0,GC,pre
+A4 descriptive,,lnvr_k20,mean,-0.5092099807008522,,,,230.0,,,,,2025.0,GC,pre
+A4 descriptive,,acf_lag1,mean,-0.05684945160571904,,,,230.0,,,,,2025.0,GC,pre
+A4 descriptive,,acf_lag2,mean,-0.06694789824806746,,,,230.0,,,,,2025.0,GC,pre
+A4 descriptive,,acf_lag5,mean,0.00424905624224955,,,,230.0,,,,,2025.0,GC,pre
+A4 descriptive,,acf_lag10,mean,-0.01713157126660199,,,,230.0,,,,,2025.0,GC,pre
+A4 descriptive,,lnvr_k2,mean,-0.024695151222096978,,,,230.0,,,,,2025.0,GC,post
+A4 descriptive,,lnvr_k3,mean,-0.08295759368206962,,,,230.0,,,,,2025.0,GC,post
+A4 descriptive,,lnvr_k5,mean,-0.15577047093238347,,,,230.0,,,,,2025.0,GC,post
+A4 descriptive,,lnvr_k10,mean,-0.3152693576625535,,,,230.0,,,,,2025.0,GC,post
+A4 descriptive,,lnvr_k20,mean,-0.48542769704127076,,,,230.0,,,,,2025.0,GC,post
+A4 descriptive,,acf_lag1,mean,-0.01384148385326695,,,,230.0,,,,,2025.0,GC,post
+A4 descriptive,,acf_lag2,mean,-0.06278451320535743,,,,230.0,,,,,2025.0,GC,post
+A4 descriptive,,acf_lag5,mean,-0.014583700137727,,,,230.0,,,,,2025.0,GC,post
+A4 descriptive,,acf_lag10,mean,0.004579337281018522,,,,230.0,,,,,2025.0,GC,post
+A4 descriptive,,lnvr_k2,mean,-0.01611784652485269,,,,42.0,,,,,2025.0,GT,pre
+A4 descriptive,,lnvr_k3,mean,-0.10351248276977279,,,,42.0,,,,,2025.0,GT,pre
+A4 descriptive,,lnvr_k5,mean,-0.3041963918703725,,,,42.0,,,,,2025.0,GT,pre
+A4 descriptive,,lnvr_k10,mean,-0.6012160392787914,,,,42.0,,,,,2025.0,GT,pre
+A4 descriptive,,lnvr_k20,mean,-0.9632235208419105,,,,42.0,,,,,2025.0,GT,pre
+A4 descriptive,,acf_lag1,mean,0.07915900100054439,,,,43.0,,,,,2025.0,GT,pre
+A4 descriptive,,acf_lag2,mean,-0.01933437087581569,,,,43.0,,,,,2025.0,GT,pre
+A4 descriptive,,acf_lag5,mean,-0.009769304304839221,,,,43.0,,,,,2025.0,GT,pre
+A4 descriptive,,acf_lag10,mean,-0.03018742500381958,,,,43.0,,,,,2025.0,GT,pre
+A4 descriptive,,lnvr_k2,mean,0.01088263731678657,,,,42.0,,,,,2025.0,GT,post
+A4 descriptive,,lnvr_k3,mean,0.025887453691966697,,,,42.0,,,,,2025.0,GT,post
+A4 descriptive,,lnvr_k5,mean,0.017105039086968837,,,,42.0,,,,,2025.0,GT,post
+A4 descriptive,,lnvr_k10,mean,-0.08159936362769807,,,,42.0,,,,,2025.0,GT,post
+A4 descriptive,,lnvr_k20,mean,-0.18165767363359608,,,,42.0,,,,,2025.0,GT,post
+A4 descriptive,,acf_lag1,mean,0.017018577482308103,,,,44.0,,,,,2025.0,GT,post
+A4 descriptive,,acf_lag2,mean,0.02783958529485281,,,,44.0,,,,,2025.0,GT,post
+A4 descriptive,,acf_lag5,mean,-0.0232938862826662,,,,44.0,,,,,2025.0,GT,post
+A4 descriptive,,acf_lag10,mean,-0.004197253985839287,,,,44.0,,,,,2025.0,GT,post
+A4 descriptive,,lnvr_k2,mean,0.026910663691714288,,,,650.0,,,,,2025.0,MC,pre
+A4 descriptive,,lnvr_k3,mean,-0.01251795741081542,,,,650.0,,,,,2025.0,MC,pre
+A4 descriptive,,lnvr_k5,mean,-0.14275852756287252,,,,650.0,,,,,2025.0,MC,pre
+A4 descriptive,,lnvr_k10,mean,-0.3155981370335096,,,,650.0,,,,,2025.0,MC,pre
+A4 descriptive,,lnvr_k20,mean,-0.5576479319194098,,,,650.0,,,,,2025.0,MC,pre
+A4 descriptive,,acf_lag1,mean,0.03765003844221381,,,,650.0,,,,,2025.0,MC,pre
+A4 descriptive,,acf_lag2,mean,-0.061361847781998324,,,,650.0,,,,,2025.0,MC,pre
+A4 descriptive,,acf_lag5,mean,0.01034410752039927,,,,650.0,,,,,2025.0,MC,pre
+A4 descriptive,,acf_lag10,mean,-0.010087244853510782,,,,650.0,,,,,2025.0,MC,pre
+A4 descriptive,,lnvr_k2,mean,0.02788331658741145,,,,650.0,,,,,2025.0,MC,post
+A4 descriptive,,lnvr_k3,mean,0.010583940721441493,,,,650.0,,,,,2025.0,MC,post
+A4 descriptive,,lnvr_k5,mean,-0.028801424460726546,,,,650.0,,,,,2025.0,MC,post
+A4 descriptive,,lnvr_k10,mean,-0.24089037690772422,,,,650.0,,,,,2025.0,MC,post
+A4 descriptive,,lnvr_k20,mean,-0.5288127073055466,,,,650.0,,,,,2025.0,MC,post
+A4 descriptive,,acf_lag1,mean,0.038854929491346675,,,,650.0,,,,,2025.0,MC,post
+A4 descriptive,,acf_lag2,mean,-0.025214568209893345,,,,650.0,,,,,2025.0,MC,post
+A4 descriptive,,acf_lag5,mean,-0.036476562278844396,,,,650.0,,,,,2025.0,MC,post
+A4 descriptive,,acf_lag10,mean,-0.00941938521302923,,,,650.0,,,,,2025.0,MC,post
+A4 descriptive,,lnvr_k2,mean,0.13028975979473234,,,,124.0,,,,,2025.0,MT,pre
+A4 descriptive,,lnvr_k3,mean,0.163680092298488,,,,124.0,,,,,2025.0,MT,pre
+A4 descriptive,,lnvr_k5,mean,0.11724322759147016,,,,124.0,,,,,2025.0,MT,pre
+A4 descriptive,,lnvr_k10,mean,0.002081047797702464,,,,124.0,,,,,2025.0,MT,pre
+A4 descriptive,,lnvr_k20,mean,-0.373587221503984,,,,124.0,,,,,2025.0,MT,pre
+A4 descriptive,,acf_lag1,mean,0.1614282166352328,,,,129.0,,,,,2025.0,MT,pre
+A4 descriptive,,acf_lag2,mean,0.03611216320828116,,,,129.0,,,,,2025.0,MT,pre
+A4 descriptive,,acf_lag5,mean,0.02601649147578755,,,,129.0,,,,,2025.0,MT,pre
+A4 descriptive,,acf_lag10,mean,-0.014121874742335172,,,,129.0,,,,,2025.0,MT,pre
+A4 descriptive,,lnvr_k2,mean,0.09086450672544727,,,,124.0,,,,,2025.0,MT,post
+A4 descriptive,,lnvr_k3,mean,0.12490580069317758,,,,124.0,,,,,2025.0,MT,post
+A4 descriptive,,lnvr_k5,mean,0.12464109664158832,,,,124.0,,,,,2025.0,MT,post
+A4 descriptive,,lnvr_k10,mean,0.031816255198332394,,,,124.0,,,,,2025.0,MT,post
+A4 descriptive,,lnvr_k20,mean,-0.08118999833430156,,,,124.0,,,,,2025.0,MT,post
+A4 descriptive,,acf_lag1,mean,0.10871252861392576,,,,125.0,,,,,2025.0,MT,post
+A4 descriptive,,acf_lag2,mean,0.028482879427704322,,,,125.0,,,,,2025.0,MT,post
+A4 descriptive,,acf_lag5,mean,-0.03571261455159557,,,,125.0,,,,,2025.0,MT,post
+A4 descriptive,,acf_lag10,mean,0.0051635413818322245,,,,125.0,,,,,2025.0,MT,post
+A4 descriptive,,vr_k2,mean,0.9409960616733186,,,,230.0,,,,,2025.0,GC,pre
+A4 descriptive,,vr_k3,mean,0.8773183177547296,,,,230.0,,,,,2025.0,GC,pre
+A4 descriptive,,vr_k5,mean,0.7683219775603816,,,,230.0,,,,,2025.0,GC,pre
+A4 descriptive,,vr_k10,mean,0.7031091532831036,,,,230.0,,,,,2025.0,GC,pre
+A4 descriptive,,vr_k20,mean,0.6838809427010601,,,,230.0,,,,,2025.0,GC,pre
+A4 descriptive,,vr_k2,mean,0.9820508079993183,,,,230.0,,,,,2025.0,GC,post
+A4 descriptive,,vr_k3,mean,0.9336825214362865,,,,230.0,,,,,2025.0,GC,post
+A4 descriptive,,vr_k5,mean,0.8795841325875751,,,,230.0,,,,,2025.0,GC,post
+A4 descriptive,,vr_k10,mean,0.7684789640004793,,,,230.0,,,,,2025.0,GC,post
+A4 descriptive,,vr_k20,mean,0.6782046405767252,,,,230.0,,,,,2025.0,GC,post
+A4 descriptive,,vr_k2,mean,1.0036016842423117,,,,42.0,,,,,2025.0,GT,pre
+A4 descriptive,,vr_k3,mean,0.9366069954907887,,,,42.0,,,,,2025.0,GT,pre
+A4 descriptive,,vr_k5,mean,0.7791564113215098,,,,42.0,,,,,2025.0,GT,pre
+A4 descriptive,,vr_k10,mean,0.6026824961893388,,,,42.0,,,,,2025.0,GT,pre
+A4 descriptive,,vr_k20,mean,0.45323931133258943,,,,42.0,,,,,2025.0,GT,pre
+A4 descriptive,,vr_k2,mean,1.0173817166957169,,,,42.0,,,,,2025.0,GT,post
+A4 descriptive,,vr_k3,mean,1.0392100897604735,,,,42.0,,,,,2025.0,GT,post
+A4 descriptive,,vr_k5,mean,1.038857068614667,,,,42.0,,,,,2025.0,GT,post
+A4 descriptive,,vr_k10,mean,0.9647082194148199,,,,42.0,,,,,2025.0,GT,post
+A4 descriptive,,vr_k20,mean,0.9201694489299773,,,,42.0,,,,,2025.0,GT,post
+A4 descriptive,,vr_k2,mean,1.0367811922639791,,,,650.0,,,,,2025.0,MC,pre
+A4 descriptive,,vr_k3,mean,1.0087425567328765,,,,650.0,,,,,2025.0,MC,pre
+A4 descriptive,,vr_k5,mean,0.9067204278094515,,,,650.0,,,,,2025.0,MC,pre
+A4 descriptive,,vr_k10,mean,0.7899930348844845,,,,650.0,,,,,2025.0,MC,pre
+A4 descriptive,,vr_k20,mean,0.6560596584871831,,,,650.0,,,,,2025.0,MC,pre
+A4 descriptive,,vr_k2,mean,1.0365928481638111,,,,650.0,,,,,2025.0,MC,post
+A4 descriptive,,vr_k3,mean,1.0297794919214651,,,,650.0,,,,,2025.0,MC,post
+A4 descriptive,,vr_k5,mean,1.0058358613127145,,,,650.0,,,,,2025.0,MC,post
+A4 descriptive,,vr_k10,mean,0.8486884170592487,,,,650.0,,,,,2025.0,MC,post
+A4 descriptive,,vr_k20,mean,0.6823504310190776,,,,650.0,,,,,2025.0,MC,post
+A4 descriptive,,vr_k2,mean,1.1450741376349944,,,,124.0,,,,,2025.0,MT,pre
+A4 descriptive,,vr_k3,mean,1.1931497821333994,,,,124.0,,,,,2025.0,MT,pre
+A4 descriptive,,vr_k5,mean,1.1632471231162187,,,,124.0,,,,,2025.0,MT,pre
+A4 descriptive,,vr_k10,mean,1.0850821077801889,,,,124.0,,,,,2025.0,MT,pre
+A4 descriptive,,vr_k20,mean,0.8460697820966308,,,,124.0,,,,,2025.0,MT,pre
+A4 descriptive,,vr_k2,mean,1.1062713467054044,,,,124.0,,,,,2025.0,MT,post
+A4 descriptive,,vr_k3,mean,1.1598653945049364,,,,124.0,,,,,2025.0,MT,post
+A4 descriptive,,vr_k5,mean,1.1890366178863498,,,,124.0,,,,,2025.0,MT,post
+A4 descriptive,,vr_k10,mean,1.1670731975745858,,,,124.0,,,,,2025.0,MT,post
+A4 descriptive,,vr_k20,mean,1.1092778648730137,,,,124.0,,,,,2025.0,MT,post
+A4 code check: H2 ln var,"Model A on ln var, same construction as H2 main",lnvar_k1,st_main_post,0.22208867777271657,0.1132694243529322,1.9607116310639867,0.0501348250154372,2498.0,1249.0,2.0,2498.0,0.0,2026.0,,
+A4 code check: H2 ln var,"Model A on ln var, same construction as H2 main",lnvar_k2,st_main_post,0.11632372166484747,0.12415546765000868,0.9369198462750049,0.3489810582617072,2498.0,1249.0,2.0,2498.0,0.0,2026.0,,
+A4 code check: H2 ln var,"Model A on ln var, same construction as H2 main",lnvar_k3,st_main_post,0.022727729632879577,0.12764966539946712,0.17804770237160727,0.8587144084367739,2498.0,1249.0,2.0,2498.0,0.0,2026.0,,
+A4 code check: H2 ln var,"Model A on ln var, same construction as H2 main",lnvar_k5,st_main_post,-0.03716659075102482,0.12991069319736862,-0.2860933910541064,0.7748540743378798,2498.0,1249.0,2.0,2498.0,0.0,2026.0,,
+A4 code check: H2 ln var,"Model A on ln var, same construction as H2 main",lnvar_k10,st_main_post,-0.19792882489271524,0.15356944365253455,-1.2888555182927406,0.1976871749882505,2498.0,1249.0,2.0,2498.0,0.0,2026.0,,
+A4 code check: H2 ln var,"Model A on ln var, same construction as H2 main",lnvar_k20,st_main_post,-0.19641806201406317,0.18364562415251942,-1.069549372169827,0.28502901057874874,2498.0,1249.0,2.0,2498.0,0.0,2026.0,,

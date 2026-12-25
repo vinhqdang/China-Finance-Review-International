@@ -225,6 +225,6 @@ __marimo__/
 # project
 data/raw/
 # downloaded and rebuilt market data
-data/*.parquet
+data/**/*.parquet
 data/logs/
 code/__pycache__/

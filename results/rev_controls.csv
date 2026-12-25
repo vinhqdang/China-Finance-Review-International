@@ -1,0 +1,17 @@
+outcome,spec,term,coef,se,p,N,n_stocks,n_dates
+y_on_w,Model A (baseline),st_main_post,-1.3450402522679539,0.23971620485514294,5.8569281868869894e-08,30648,1259,227
+y_on_w,Model A + pre-mean ln float MV x Post + pre-mean ln price x Post,st_main_post,-1.3670304917259342,0.24846454707935825,1.0144398077116534e-07,30648,1259,227
+y_on_w,Model A + pre-mean ln float MV x Post + pre-mean ln price x Post,lnmv_pre_post,-0.28215903714647766,0.06793920415217923,4.650996738519986e-05,30648,1259,227
+y_on_w,Model A + pre-mean ln float MV x Post + pre-mean ln price x Post,lnprice_pre_post,0.0868382848739489,0.06180822896591582,0.16140524281367852,30648,1259,227
+C1,Model A (baseline),st_main_post,-0.4309112495819567,0.05189424076138822,8.215650382226158e-15,285655,1260,235
+C1,Model A + pre-mean ln float MV x Post + pre-mean ln price x Post,st_main_post,-0.43638640625932956,0.052287736782253146,6.217248937900877e-15,285655,1260,235
+C1,Model A + pre-mean ln float MV x Post + pre-mean ln price x Post,lnmv_pre_post,-0.03622422862164878,0.01143744855258577,0.0017442019286675325,285655,1260,235
+C1,Model A + pre-mean ln float MV x Post + pre-mean ln price x Post,lnprice_pre_post,0.002558095226772791,0.011111333310847623,0.8181188767367256,285655,1260,235
+C2,Model A (baseline),st_main_post,-0.3734006380591571,0.05949643532369702,1.668165605650529e-09,285655,1260,235
+C2,Model A + pre-mean ln float MV x Post + pre-mean ln price x Post,st_main_post,-0.38038079496933025,0.0591536799805211,7.086795594801742e-10,285655,1260,235
+C2,Model A + pre-mean ln float MV x Post + pre-mean ln price x Post,lnmv_pre_post,-0.04849293070652072,0.018523309414448318,0.00942333557386199,285655,1260,235
+C2,Model A + pre-mean ln float MV x Post + pre-mean ln price x Post,lnprice_pre_post,0.0012035556722978463,0.017235105338871758,0.9443873033181696,285655,1260,235
+range_w,Model A (baseline),st_main_post,0.5532308221410885,0.20520994479397867,0.007524725763410567,288945,1260,237
+range_w,Model A + pre-mean ln float MV x Post + pre-mean ln price x Post,st_main_post,0.4740949117059531,0.20605211775198015,0.022272820338938848,288945,1260,237
+range_w,Model A + pre-mean ln float MV x Post + pre-mean ln price x Post,lnmv_pre_post,-0.40868848227524834,0.05902639769891432,4.1278314100168245e-11,288945,1260,237
+range_w,Model A + pre-mean ln float MV x Post + pre-mean ln price x Post,lnprice_pre_post,0.13943565623956686,0.04834813403703811,0.004289641320806004,288945,1260,237
