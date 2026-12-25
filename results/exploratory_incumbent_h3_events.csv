@@ -1,0 +1,17 @@
+group,period,direction,events_in_window,sample,label
+GC,post,down,2436,incumbent 2026,EXPLORATORY
+GC,post,up,2259,incumbent 2026,EXPLORATORY
+GC,pre,down,1722,incumbent 2026,EXPLORATORY
+GC,pre,up,2088,incumbent 2026,EXPLORATORY
+GT,post,down,227,incumbent 2026,EXPLORATORY
+GT,post,up,178,incumbent 2026,EXPLORATORY
+GT,pre,down,131,incumbent 2026,EXPLORATORY
+GT,pre,up,181,incumbent 2026,EXPLORATORY
+MC,post,down,4187,incumbent 2026,EXPLORATORY
+MC,post,up,4173,incumbent 2026,EXPLORATORY
+MC,pre,down,3617,incumbent 2026,EXPLORATORY
+MC,pre,up,4437,incumbent 2026,EXPLORATORY
+MT,post,down,393,incumbent 2026,EXPLORATORY
+MT,post,up,386,incumbent 2026,EXPLORATORY
+MT,pre,down,471,incumbent 2026,EXPLORATORY
+MT,pre,up,722,incumbent 2026,EXPLORATORY

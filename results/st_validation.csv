@@ -1,0 +1,13 @@
+check,metric,value,count_or_note
+a,"ST main-board stock-days before 6 Jul 2026 (2025-01-01..2026-07-03, ex-dates excluded)",45002,
+a,share of days with |ret| > 5.5%,0.000244,11
+a,share of days with 5.0% < |ret| <= 5.5%,0.090529,4074
+a,"share of days with close beyond round(prev*1.05,2) / round(prev*0.95,2) (rounding at low prices)",0.0,0
+a,"share of days with close exactly at round(prev*1.05,2) or round(prev*0.95,2)",0.177814,8002
+a,  of which limit-up / limit-down,,4702 / 3300
+a,main-board stock-days with a gap in bars (not the previous trading day) excluded from (a) and (b),6030,
+b,non-ST main-board stock-days 2025-01-01..2026-12-24 (new listings: first 60 bars dropped),1453624,
+b,share of days with |ret| > 10.5%,2e-06,3
+c,main-board ST stocks on 3 Jul 2026 (total),153,
+c,"  Shanghai (600,601,603,605)",69,press 69-70
+c,"  Shenzhen (000,001,002,003)",84,press 81-84

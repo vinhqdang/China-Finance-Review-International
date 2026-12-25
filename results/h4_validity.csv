@@ -1,0 +1,13 @@
+table,spec,outcome,term,coef,se,t,p,N,n_stocks,n_dates,n_input,singletons_dropped
+H4,Model A (LPM) on trigger sample: H4 primary: symmetric level + already-reached exclusion,reach,st_main_post,-0.025860200860191404,0.028150921901145893,-0.9186271394948083,0.35922854012635663,63068,1260,237,63068,0
+H4 exploratory,Model A + trigger-bar FE (EXPLORATORY): H4 primary: symmetric level + already-reached exclusion,reach,st_main_post,-0.04548019810529588,0.025962151720743773,-1.7517884724846278,0.08110909783092457,63068,1260,237,63068,0
+H4 variant a,"Model A (LPM) on trigger sample: original: 4.9% of prev close, no exclusion",reach,st_main_post,-0.0002456375682317397,0.02687576531812125,-0.009139742266841278,0.9927153635551109,85032,1260,237,85032,0
+H4 variant a trigger-bar FE,"Model A + trigger-bar FE (EXPLORATORY): original: 4.9% of prev close, no exclusion",reach,st_main_post,-0.012641510697460672,0.024787724538125153,-0.5099907689395691,0.610534541892257,85032,1260,237,85032,0
+H4 variant b,"Model A (LPM) on trigger sample: symmetric level, no exclusion",reach,st_main_post,-0.052895850149794935,0.026720504846577012,-1.9795977079591396,0.04891078766492796,85032,1260,237,85032,0
+H4 variant b trigger-bar FE,"Model A + trigger-bar FE (EXPLORATORY): symmetric level, no exclusion",reach,st_main_post,-0.0653908526016712,0.02466797807332543,-2.650839578634992,0.00857270490705453,85032,1260,237,85032,0
+H4 variant c,"Model A (LPM) on trigger sample: 4.9% level with exclusion, no rounding fix",reach,st_main_post,0.03956512668795082,0.028192030634532326,1.4034152842997987,0.1618074114774295,63527,1260,237,63527,0
+H4 variant c trigger-bar FE,"Model A + trigger-bar FE (EXPLORATORY): 4.9% level with exclusion, no rounding fix",reach,st_main_post,0.018754387428443695,0.02645791150959787,0.7088385423634195,0.47912428837927434,63527,1260,237,63527,0
+H4 val a: drop anticipation,"Model A, triggers outside 2026-04-10..07-03",reach,st_main_post,0.015918666790133738,0.04542145825542528,0.3504657798658933,0.7264012434194722,46123,1260,180,46124,1
+H4 val MT vs MC,"DiD, treated x post | code + date (main board)",reach,treated_post,-0.07467130110250045,0.023792568294051023,-3.138429621369245,0.0019148839994365119,42410,912,237,42410,0
+H4 val MT vs GT,"DiD, main x post | code + date (ST stocks)",reach,main_post,-0.03914180257269796,0.025599040893895805,-1.5290339483785693,0.12776809308379167,8045,210,237,8045,0
+H4 val clean window,"Model A, drop stocks with ST change in window",reach,st_main_post,0.0014478572113844803,0.04337101534627577,0.033383060088050406,0.9733973348106124,57796,1120,237,57796,0

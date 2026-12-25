@@ -1,0 +1,17 @@
+group,period,direction,events_total,events_in_window,overnight_valid,nextday_valid
+GC,post,down,2511,2436,2510,2510
+GC,post,up,2332,2259,2315,2317
+GC,pre,down,1790,1722,1783,1789
+GC,pre,up,2250,2088,2239,2247
+GT,post,down,533,500,528,528
+GT,post,up,397,367,395,395
+GT,pre,down,312,290,310,310
+GT,pre,up,305,268,305,305
+MC,post,down,4344,4187,4315,4322
+MC,post,up,4318,4173,4277,4283
+MC,pre,down,3762,3617,3749,3762
+MC,pre,up,4747,4437,4719,4740
+MT,post,down,1163,1055,1134,1135
+MT,post,up,1038,964,1028,1028
+MT,pre,down,1289,1200,1282,1282
+MT,pre,up,1411,1154,1401,1402

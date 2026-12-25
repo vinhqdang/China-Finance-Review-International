@@ -1,0 +1,2 @@
+table,outcome,n_lead_months,twoway_neg_eigs,chi2_twoway_psd,p_twoway_psd,chi2_oneway_code,p_oneway_code,df
+H3 event study (monthly),y_on_w,5,0,3.8270987291970644,0.5745684510159078,4.032433919252839,0.5447557777718417,5

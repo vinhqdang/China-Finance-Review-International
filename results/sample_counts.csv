@@ -1,0 +1,117 @@
+sample,group,period,quantity,value
+panel_matched 2026,MT,pre,st_rule_dropped_stock_days,5806.0
+panel_matched 2026,GT,pre,st_rule_dropped_stock_days,2117.0
+panel_full 2026,MT,pre,st_rule_dropped_stock_days,5806.0
+panel_full 2026,GT,pre,st_rule_dropped_stock_days,2117.0
+panel_matched 2025,MT,pre,st_rule_dropped_stock_days,4986.0
+panel_matched 2025,GT,pre,st_rule_dropped_stock_days,1792.0
+panel_2026 (matched),GC,pre,stock_days,34423.0
+panel_2026 (matched),GC,pre,stocks,290.0
+panel_2026 (matched),GC,post,stock_days,34136.0
+panel_2026 (matched),GC,post,stocks,290.0
+panel_2026 (matched),GT,pre,stock_days,4699.0
+panel_2026 (matched),GT,pre,stocks,58.0
+panel_2026 (matched),GT,post,stock_days,6569.0
+panel_2026 (matched),GT,post,stocks,57.0
+panel_2026 (matched),MC,pre,stock_days,90347.0
+panel_2026 (matched),MC,pre,stocks,760.0
+panel_2026 (matched),MC,post,stock_days,89497.0
+panel_2026 (matched),MC,post,stocks,760.0
+panel_2026 (matched),MT,pre,stock_days,11960.0
+panel_2026 (matched),MT,pre,stocks,152.0
+panel_2026 (matched),MT,post,stock_days,17314.0
+panel_2026 (matched),MT,post,stocks,149.0
+panel_2025 (placebo),GC,pre,stock_days,27263.0
+panel_2025 (placebo),GC,pre,stocks,230.0
+panel_2025 (placebo),GC,post,stock_days,26860.0
+panel_2025 (placebo),GC,post,stocks,230.0
+panel_2025 (placebo),GT,pre,stock_days,3489.0
+panel_2025 (placebo),GT,pre,stocks,45.0
+panel_2025 (placebo),GT,post,stock_days,5116.0
+panel_2025 (placebo),GT,post,stocks,45.0
+panel_2025 (placebo),MC,pre,stock_days,77221.0
+panel_2025 (placebo),MC,pre,stocks,650.0
+panel_2025 (placebo),MC,post,stock_days,75837.0
+panel_2025 (placebo),MC,post,stocks,650.0
+panel_2025 (placebo),MT,pre,stock_days,10057.0
+panel_2025 (placebo),MT,pre,stocks,130.0
+panel_2025 (placebo),MT,post,stock_days,14395.0
+panel_2025 (placebo),MT,post,stocks,125.0
+panel_full_2026 (MT/MC/GT/GC only),GC,pre,stock_days,227429.0
+panel_full_2026 (MT/MC/GT/GC only),GC,pre,stocks,1924.0
+panel_full_2026 (MT/MC/GT/GC only),GC,post,stock_days,228573.0
+panel_full_2026 (MT/MC/GT/GC only),GC,post,stocks,1950.0
+panel_full_2026 (MT/MC/GT/GC only),GT,pre,stock_days,4699.0
+panel_full_2026 (MT/MC/GT/GC only),GT,pre,stocks,58.0
+panel_full_2026 (MT/MC/GT/GC only),GT,post,stock_days,6569.0
+panel_full_2026 (MT/MC/GT/GC only),GT,post,stocks,57.0
+panel_full_2026 (MT/MC/GT/GC only),MC,pre,stock_days,350718.0
+panel_full_2026 (MT/MC/GT/GC only),MC,pre,stocks,2960.0
+panel_full_2026 (MT/MC/GT/GC only),MC,post,stock_days,349224.0
+panel_full_2026 (MT/MC/GT/GC only),MC,post,stocks,2966.0
+panel_full_2026 (MT/MC/GT/GC only),MT,pre,stock_days,12038.0
+panel_full_2026 (MT/MC/GT/GC only),MT,pre,stocks,153.0
+panel_full_2026 (MT/MC/GT/GC only),MT,post,stock_days,17432.0
+panel_full_2026 (MT/MC/GT/GC only),MT,post,stocks,150.0
+panel_2026 (matched),GC,pre,amihud_zero_dropped,586.0
+panel_2026 (matched),GC,pre,ex_date_days,108.0
+panel_2026 (matched),GC,pre,rv_sqrt_missing,0.0
+panel_2026 (matched),GC,post,amihud_zero_dropped,637.0
+panel_2026 (matched),GC,post,ex_date_days,51.0
+panel_2026 (matched),GC,post,rv_sqrt_missing,0.0
+panel_2026 (matched),GT,pre,amihud_zero_dropped,152.0
+panel_2026 (matched),GT,pre,ex_date_days,3.0
+panel_2026 (matched),GT,pre,rv_sqrt_missing,0.0
+panel_2026 (matched),GT,post,amihud_zero_dropped,239.0
+panel_2026 (matched),GT,post,ex_date_days,5.0
+panel_2026 (matched),GT,post,rv_sqrt_missing,0.0
+panel_2026 (matched),MC,pre,amihud_zero_dropped,2712.0
+panel_2026 (matched),MC,pre,ex_date_days,299.0
+panel_2026 (matched),MC,pre,rv_sqrt_missing,0.0
+panel_2026 (matched),MC,post,amihud_zero_dropped,3278.0
+panel_2026 (matched),MC,post,ex_date_days,181.0
+panel_2026 (matched),MC,post,rv_sqrt_missing,0.0
+panel_2026 (matched),MT,pre,amihud_zero_dropped,450.0
+panel_2026 (matched),MT,pre,ex_date_days,6.0
+panel_2026 (matched),MT,pre,rv_sqrt_missing,0.0
+panel_2026 (matched),MT,post,amihud_zero_dropped,1008.0
+panel_2026 (matched),MT,post,ex_date_days,5.0
+panel_2026 (matched),MT,post,rv_sqrt_missing,0.0
+panel_2026 (matched),all,all,amihud_zero_dropped_total,9062.0
+panel_2026 (matched),all,all,amihud_zero_share,0.0313623700012113
+H3 events (|ret| >= 4.9%),GC,post,events_total,4843.0
+H3 events (|ret| >= 4.9%),GC,post,events_in_window,4695.0
+H3 events (|ret| >= 4.9%),GC,pre,events_total,4040.0
+H3 events (|ret| >= 4.9%),GC,pre,events_in_window,3810.0
+H3 events (|ret| >= 4.9%),GT,post,events_total,930.0
+H3 events (|ret| >= 4.9%),GT,post,events_in_window,867.0
+H3 events (|ret| >= 4.9%),GT,pre,events_total,617.0
+H3 events (|ret| >= 4.9%),GT,pre,events_in_window,558.0
+H3 events (|ret| >= 4.9%),MC,post,events_total,8662.0
+H3 events (|ret| >= 4.9%),MC,post,events_in_window,8360.0
+H3 events (|ret| >= 4.9%),MC,pre,events_total,8509.0
+H3 events (|ret| >= 4.9%),MC,pre,events_in_window,8054.0
+H3 events (|ret| >= 4.9%),MT,post,events_total,2201.0
+H3 events (|ret| >= 4.9%),MT,post,events_in_window,2019.0
+H3 events (|ret| >= 4.9%),MT,pre,events_total,2700.0
+H3 events (|ret| >= 4.9%),MT,pre,events_in_window,2354.0
+H4 triggers,GC,post,triggers,9455.0
+H4 triggers,GC,post,reach_defined,9455.0
+H4 triggers,GC,pre,triggers,8786.0
+H4 triggers,GC,pre,reach_defined,8786.0
+H4 triggers,GT,post,triggers,1374.0
+H4 triggers,GT,post,reach_defined,1374.0
+H4 triggers,GT,pre,triggers,1043.0
+H4 triggers,GT,pre,reach_defined,1043.0
+H4 triggers,MC,post,triggers,18637.0
+H4 triggers,MC,post,reach_defined,18637.0
+H4 triggers,MC,pre,triggers,18145.0
+H4 triggers,MC,pre,reach_defined,18145.0
+H4 triggers,MT,post,triggers,3160.0
+H4 triggers,MT,post,reach_defined,3160.0
+H4 triggers,MT,pre,triggers,2468.0
+H4 triggers,MT,pre,reach_defined,2468.0
+H2 stocks (both periods >= 40 days),GC,all,stocks,290.0
+H2 stocks (both periods >= 40 days),GT,all,stocks,52.0
+H2 stocks (both periods >= 40 days),MC,all,stocks,760.0
+H2 stocks (both periods >= 40 days),MT,all,stocks,147.0

@@ -1,0 +1,17 @@
+sample,group,stocks,stock_days
+full matched 2026,MT,152,29274
+full matched 2026,MC,760,179844
+full matched 2026,GT,58,11268
+full matched 2026,GC,290,68559
+incumbent 2026,MT,70,15980
+incumbent 2026,MC,760,179844
+incumbent 2026,GT,31,7168
+incumbent 2026,GC,290,68559
+full matched 2025 placebo,MT,130,24452
+full matched 2025 placebo,MC,650,153058
+full matched 2025 placebo,GT,46,8605
+full matched 2025 placebo,GC,230,54123
+incumbent 2025 placebo,MT,59,12892
+incumbent 2025 placebo,MC,650,153058
+incumbent 2025 placebo,GT,20,4535
+incumbent 2025 placebo,GC,230,54123

@@ -1,0 +1,42 @@
+table,spec,outcome,term,coef,se,t,p,N,n_stocks,n_dates,n_input,singletons_dropped,stype_kept,tercile,direction
+H3 check: unwinsorised,"Model A, raw outcome (not winsorised)",y_on,st_main_post,-1.0581358090775324,0.36955924023823616,-2.86323732128956,0.004587714584048275,30648,1259,227,30656,8,,,
+H3 check: unwinsorised,"Model A, raw outcome (not winsorised)",y_nd,st_main_post,-0.7692196891976429,0.5080391698087876,-1.5140952408987614,0.13139893097816335,30709,1259,227,30717,8,,,
+H3 check: unwinsorised,"Model A, raw outcome (not winsorised)",y_cum,st_main_post,-2.288427722935976,1.4550605601189657,-1.572737098137602,0.11717859666491437,30709,1259,227,30717,8,,,
+H3 val a: drop anticipation,"Model A, events with t..t+5 outside 2026-04-10..07-03",y_on_w,st_main_post,-1.5550506370568733,0.2896575711397415,-5.368582740434081,2.5888803278917294e-07,22602,1252,170,22614,12,,,
+H3 val a: drop anticipation,"Model A, events with t..t+5 outside 2026-04-10..07-03",y_nd_w,st_main_post,-1.5364392108864229,0.4117263638850617,-3.7316998513006037,0.0002594901221326662,22619,1252,170,22631,12,,,
+H3 val a: drop anticipation,"Model A, events with t..t+5 outside 2026-04-10..07-03",y_cum_w,st_main_post,-1.9538902702989716,1.5246660716951428,-1.2815201351772798,0.2017665219486593,22619,1252,170,22631,12,,,
+H3 val b: full controls,"Model A, panel_full_2026",y_on_w,st_main_post,-1.3364661095877195,0.2342494873766454,-5.705310711902821,3.6195957342499696e-08,139306,5064,227,139394,88,,,
+H3 val b: full controls,"Model A, panel_full_2026",y_nd_w,st_main_post,-0.7271537774630316,0.4072511610041559,-1.785516769725332,0.07551843979418504,139803,5064,227,139891,88,,,
+H3 val b: full controls,"Model A, panel_full_2026",y_cum_w,st_main_post,-2.8156640607928174,1.0951860492468175,-2.570945879678808,0.010783888814580811,139803,5064,227,139891,88,,,
+H3 val c: MT vs MC,"DiD, treated x post | code + date (main board)",y_on_w,treated_post,-1.58497682136201,0.15773815120495763,-10.04815137780184,0.0,20733,911,227,20741,8,,,
+H3 val d: MT vs GT,"DiD, main x post | code + date (ST stocks)",y_on_w,main_post,-1.3451274057760465,0.22986212629724878,-5.851887944500174,1.8800330625623474e-08,5795,210,227,5797,2,,,
+H3 val c: MT vs MC,"DiD, treated x post | code + date (main board)",y_nd_w,treated_post,-1.315407486468304,0.28165838929085274,-4.670222995239659,5.16256022753403e-06,20779,911,227,20787,8,,,
+H3 val d: MT vs GT,"DiD, main x post | code + date (ST stocks)",y_nd_w,main_post,-0.7993928527804032,0.388712292059199,-2.0565154977364584,0.040987106535657514,5796,210,227,5798,2,,,
+H3 val c: MT vs MC,"DiD, treated x post | code + date (main board)",y_cum_w,treated_post,-2.3763402009947807,0.6698526680670823,-3.5475565214242044,0.00047272563570177617,20779,911,227,20787,8,,,
+H3 val d: MT vs GT,"DiD, main x post | code + date (ST stocks)",y_cum_w,main_post,-2.74378373526275,1.1047030894032437,-2.4837295754689444,0.013795327153665493,5796,210,227,5798,2,,,
+H3 val f: clean window,"Model A, drop stocks with ST change in window",y_on_w,st_main_post,-1.9034976430068464,0.29855839265903494,-6.375629323476139,1.0137679584687476e-09,26667,1119,227,26679,12,,,
+H3 val f: clean window,"Model A, drop stocks with ST change in window",y_nd_w,st_main_post,-1.9170437012100978,0.4094758945099188,-4.681700991225654,4.9059198177214824e-06,26727,1119,227,26739,12,,,
+H3 val f: clean window,"Model A, drop stocks with ST change in window",y_cum_w,st_main_post,-2.5408453550302186,1.6298637898230701,-1.5589311026451114,0.12041190439553118,26727,1119,227,26739,12,,,
+H3 het MT *ST only,"Model A, MT restricted to event-day stype",y_on_w,st_main_post,-1.3268041532592,0.2690550033935443,-4.931349116442543,1.5816103935417658e-06,28812,1193,227,28820,8,*ST,,
+H3 het MT *ST only,"Model A, MT restricted to event-day stype",y_nd_w,st_main_post,-0.9239910301369837,0.44328755037522916,-2.084405549749489,0.0382467249640801,28872,1193,227,28880,8,*ST,,
+H3 het MT *ST only,"Model A, MT restricted to event-day stype",y_cum_w,st_main_post,-1.9876324432781058,1.21973561128302,-1.6295600660436138,0.10458749734928507,28872,1193,227,28880,8,*ST,,
+H3 het MT ST only,"Model A, MT restricted to event-day stype",y_on_w,st_main_post,-1.6353584779040187,0.27174588972516517,-6.017969506578246,7.0613299651967054e-09,27948,1196,227,27957,9,ST,,
+H3 het MT ST only,"Model A, MT restricted to event-day stype",y_nd_w,st_main_post,-1.0180138032761181,0.4549142350829517,-2.2378147896174045,0.026208469807550205,28008,1196,227,28017,9,ST,,
+H3 het MT ST only,"Model A, MT restricted to event-day stype",y_cum_w,st_main_post,-2.5645163909546422,1.421054963335471,-1.8046567213243196,0.07245957145881943,28008,1196,227,28017,9,ST,,
+H3 het MT tercile 1,"Model A, MT tercile of pre-period limit-close share",y_on_w,st_main_post,-1.0274194126115948,0.29568547077869795,-3.4747037448470164,0.0006129513168027234,26963,1158,227,26972,9,,1.0,
+H3 het MT tercile 1,"Model A, MT tercile of pre-period limit-close share",y_nd_w,st_main_post,-0.4399955596407139,0.4920441084859695,-0.894219749921587,0.37215562968987026,27024,1158,227,27033,9,,1.0,
+H3 het MT tercile 1,"Model A, MT tercile of pre-period limit-close share",y_cum_w,st_main_post,-1.8117631742480582,1.156485792468492,-1.5666108360751168,0.11860477266944125,27024,1158,227,27033,9,,1.0,
+H3 het MT tercile 2,"Model A, MT tercile of pre-period limit-close share",y_on_w,st_main_post,-1.0338954839032974,0.2946884494154819,-3.508435725777653,0.0005437713335341154,27686,1157,227,27694,8,,2.0,
+H3 het MT tercile 2,"Model A, MT tercile of pre-period limit-close share",y_nd_w,st_main_post,-0.7738859734166061,0.42523732695505145,-1.8198919153172262,0.07009837747327863,27746,1157,227,27754,8,,2.0,
+H3 het MT tercile 2,"Model A, MT tercile of pre-period limit-close share",y_cum_w,st_main_post,0.11784492130540673,1.2633761702561999,0.09327777749797907,0.9257655240893157,27746,1157,227,27754,8,,2.0,
+H3 het MT tercile 3,"Model A, MT tercile of pre-period limit-close share",y_on_w,st_main_post,-1.4854050122294606,0.2884351526585594,-5.149875105507119,5.667656028940371e-07,28551,1158,227,28558,7,,3.0,
+H3 het MT tercile 3,"Model A, MT tercile of pre-period limit-close share",y_nd_w,st_main_post,-0.9975695086943275,0.45697138685634087,-2.1830021252685907,0.030065442023126332,28611,1158,227,28618,7,,3.0,
+H3 het MT tercile 3,"Model A, MT tercile of pre-period limit-close share",y_cum_w,st_main_post,-3.9326090893796684,1.2856446367347751,-3.058861661312211,0.0024899819777408627,28611,1158,227,28618,7,,3.0,
+H3 het up events,Model A on events of one direction (sign-coded outcome),y_on_w,st_main_post,-1.3454896573713258,0.27996042520598347,-4.805999477895382,2.8074750169082563e-06,15631,1247,227,15676,45,,,up
+H3 het up events,Model A on events of one direction (sign-coded outcome),y_nd_w,st_main_post,-0.4511633949129277,0.503361400444255,-0.8963011357540356,0.3710456634659407,15666,1247,227,15710,44,,,up
+H3 het up events,Model A on events of one direction (sign-coded outcome),y_cum_w,st_main_post,-0.004779478577989371,1.3644610682793488,-0.00350283250222487,0.9972082396971365,15666,1247,227,15710,44,,,up
+H3 het down events,Model A on events of one direction (sign-coded outcome),y_on_w,st_main_post,-1.503108822272916,0.3250283354618603,-4.624547026452391,6.3458015888695485e-06,14914,1256,227,14980,66,,,down
+H3 het down events,Model A on events of one direction (sign-coded outcome),y_nd_w,st_main_post,-1.5396627081715788,0.6551357663801143,-2.350142958426507,0.019635227306358027,14942,1256,227,15007,65,,,down
+H3 het down events,Model A on events of one direction (sign-coded outcome),y_cum_w,st_main_post,-3.61297750603047,1.560678698313074,-2.3150040491586834,0.021517890712462684,14942,1256,227,15007,65,,,down
+H3 explor: excl limit-close events,"EXPLORATORY Model A, events not closing at applicable limit",y_on_w,st_main_post,0.23450415004449,0.2697252630725396,0.8694185608465705,0.3855406470380256,22703,1253,227,22731,28,,,
+H3 explor: limit-close events only,"EXPLORATORY Model A, events closing at applicable limit",y_on_w,st_main_post,6.162628992966834,3.182246413547183,1.9365656181532094,0.05404523941383044,7630,988,227,7925,295,,,
