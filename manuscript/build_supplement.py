@@ -16,6 +16,7 @@ def s1():
                    ]:
         rows.append([lab] + [f"{int(a[(q, p)]):,}" for p in ("pre", "post")])
     n = pd.read_csv(RES / "rev3_event_n.csv")
+    reg = n[n.table == "regression"].set_index("year")
     n = n[n.table == "events"]
     g = n[(n.year == 2026) & (n.group == "MT")].set_index("period")
     rows.insert(3, ["Events with a valid next opening price in the same estimation period (main sample)"]
@@ -36,11 +37,11 @@ def s1():
     for y in YEARS:
         x = n[n.year == y].set_index(["group", "period"])
         rows.append([str(y)] + [" / ".join(f"{int(x.n_events[(q, z)]):,}" for z in ("pre", "post")) + f" ({int(max(x.n_stocks[(q, 'pre')], x.n_stocks[(q, 'post')]))})"
-                                for q in ("MT", "MC", "GT", "GC")])
-    return t + "\n\n" + md_table("Table S1c. Events in the main overnight regression", ["Year", "MT", "MC", "GT", "GC"], rows,
+                                for q in ("MT", "MC", "GT", "GC")] + [str(int(reg.n_input[y] - reg.n_used[y])), f"{int(reg.n_used[y]):,}"])
+    return t + "\n\n" + md_table("Table S1c. Events in the main overnight regression", ["Year", "MT", "MC", "GT", "GC", "Singletons", "Regression N"], rows,
                                  "Events before / after the event date, with the larger of the two numbers of stocks in parentheses. "
-                                 "Groups as in Table 1 of the paper. Events in singleton fixed-effect cells (44 or fewer in each year) are dropped in "
-                                 "estimation.")
+                                 "Groups as in Table 1 of the paper. Events in singleton fixed-effect cells are dropped in "
+                                 "estimation. In 2026, 152 of the 153 identified treated stocks have at least one event (151 before and 144 after the event date).")
 
 
 def s2():
@@ -57,7 +58,7 @@ def s2():
     c = pd.read_csv(RES / "rev3_exchange_counts.csv").set_index(["year", "group", "exchange"]).n_stocks
     cr = [[str(y)] + [str(int(c.get((y, g, e), 0))) for g, e in (("MT", "sh"), ("MT", "sz"), ("GT", "sh"), ("GT", "sz"))] for y in YEARS]
     t2 = md_table("Table S2b. Risk-warning stocks by board", ["Year", "Shanghai main board", "Shenzhen main board", "STAR", "ChiNext"], cr,
-                  "Number of warned stocks in each year's sample.")
+                  "Warned stocks with at least one stock-day in the estimation panel. In 2026 the identified treated cohort has 153 stocks; one has no usable stock-day.")
     return md_table("Table S2. Placebo-year samples", ["Year", "Main-board warned stock-days", "Closes beyond 5% limit", "Main-board warned stocks",
                                                       "Growth-board warned stocks", "Size gap", "Price gap"], rows,
                     "Gaps are standardised mean differences between treated and matched main-board stocks.") + "\n\n" + t2
@@ -217,8 +218,11 @@ def s10():
 
 
 def s11():
-    m = pd.read_csv(RES / "rev3_age_means.csv")
+    m = pd.read_csv(RES / "rev5_age_means.csv")
     m = m[(m.group == "MT")]
+    if "version" in m:
+        m = m[m.version == "with_age_at_freeze"]
+    assert not m.duplicated(["year", "period", "bin"]).any()
     bins = ["0-20", "21-40", "41-60", "61-120", ">120"]
     rows = []
     for b in bins:
@@ -229,21 +233,40 @@ def s11():
                     x = m[(m.bin == b) & (m.period == per) & m.year.isin(yy) & (m[wt] > 0)]
                     r.append(num((x[col] * x[wt]).sum() / x[wt].sum() * k, dec) if x[wt].sum() else "–")
         rows.append(r)
+    cnt = []
+    for b in bins:
+        r = [b.replace("-", "–").replace(">", "Over ")]
+        for per in ("pre", "post"):
+            for yy in ([2021, 2022, 2023, 2024, 2025], [2026]):
+                x = m[(m.bin == b) & (m.period == per) & m.year.isin(yy)]
+                r.append(f"{int(x.n_days.sum()):,} / {int(x.n_events.sum()):,}")
+        cnt.append(r)
     t = md_table("Table S11a. Limit closes and overnight continuation by time since the warning, treated stocks",
                  ["Trading days since warning", "Limit closes before, placebo", "Before, 2026", "Overnight before, placebo", "Before, 2026",
                   "Limit closes after, placebo", "After, 2026", "Overnight after, placebo", "After, 2026"], rows,
-                 "Limit closes as % of stock-days; signed overnight return after large moves in %. Placebo columns pool 2021–2025. Days are counted "
-                 "from the start of the current uninterrupted warning. Warnings already in force when the announcement record begins are counted as over 120 days.")
-    d = pd.read_csv(RES / "rev3_age_ddd.csv")
+                 "Limit closes as % of stock-days; signed overnight return after large moves in %. Placebo columns pool 2021–2025. Cells with few "
+                 "observations (Table S11c) are not informative. Before the event, days are counted from the start of the warning in force on that day. "
+                 "From the event on, they are counted from the start of the warning in force on the freeze date and rise by one each trading day, whatever "
+                 "happens to the warning later: stocks whose warning is removed or imposed again keep this count, and days without trading are "
+                 "counted, so no information from after the freeze date is used. Warnings already in force when the announcement record begins are counted as over 120 days.")
+    c5 = pd.read_csv(RES / "rev5_age_counts.csv")
+    c5 = c5[(c5.year == 2026) & (c5.group == "MT")].iloc[0]
+    d = pd.read_csv(RES / "rev5_age_ddd.csv")
+    chk = d[(d.table == "summary") & (d.outcome == "limit_close") & (d.version == "with_age_bins")].iloc[0]
     rows = []
     for o, l in [("limit_close", "Closes at limit"), ("y_on_all_w", "Overnight after large move"), ("C1", "C1")]:
-        for v, vl in [("baseline", "baseline"), ("with_age_bins", "with controls")]:
+        for v, vl in [("baseline", "baseline"), ("with_age_at_freeze", "with controls")]:
             s = d[(d.table == "summary") & (d.outcome == o) & (d.version == v)].iloc[0]
             y = d[(d.table == "single-year") & (d.outcome == o) & (d.version == v) & (d.year.astype(str) == "2026")].iloc[0]
             rows.append([f"{l}, {vl}", fmt(y), num(s.placebo_mean), pnum(s.mean_p), f"{int(s.n_same_sign)} of 5", pnum(s.between_p)])
     return t + "\n\n" + md_table("Table S11b. Triple difference controlling for time since the warning",
                                  ["Outcome", "2026", "Placebo mean", "p (mean = 0)", "Same sign as 2026", "Prediction test p"], rows,
-                                 "Controls: indicators for the bins of Table S11a, separately for main-board and growth-board warned stocks. " + STARS)
+                                 "Controls: indicators for the bins of Table S11a, separately for main-board and growth-board warned stocks. "
+                                 f"In 2026 the warning of {int(c5.n_interrupted)} of {int(c5.n_post_stocks)} treated stocks was interrupted after the event and {int(c5.n_reset_stocks)} was warned again; "
+                                 f"restarting the count at a new warning gives {num(chk.b2026)} for limit closes (prediction test p = {pnum(chk.between_p)}). " + STARS) + "\n\n" + md_table(
+        "Table S11c. Stock-days and large-move events by time since the warning, treated stocks",
+        ["Trading days since warning", "Before, placebo", "Before, 2026", "After, placebo", "After, 2026"], cnt,
+        "Stock-days / events behind the means of Table S11a.")
 
 
 def s12():
@@ -315,7 +338,7 @@ def s14():
                  f"pre-event returns, continuously warned stocks {int(w.median_pre_obs_stable.min())} to {int(w.median_pre_obs_stable.max())}, so a minimum of 60 or more "
                  "also removes most newly warned stocks and cannot by itself separate length from entry. Equal numbers: the last n returns before and the first n after "
                  "the event, n being the smaller of the two counts. Simulated bias: mean effect in 500 replications in which each stock's returns are independent "
-                 "draws from its own demeaned returns, with the actual pattern of missing days. Histories cut: the pre-event history of each continuously warned "
+                 "draws from its own demeaned returns, with the actual pattern of missing days; serial dependence, volatility clustering and common shocks are not reproduced. Histories cut: the pre-event history of each continuously warned "
                  "stock starts on an entry date drawn from those of the newly warned stocks of the same year; average over 200 assignments.")
     return a + "\n\n" + b
 
@@ -326,7 +349,7 @@ Annual placebo estimates are modelled as $b_y = \\mu + u_y + e_y$ with $u_y \\si
 
 $$t_{RE} = \\frac{b_{2026} - \\hat\\mu}{\\sqrt{\\hat\\tau^2 + \\mathrm{Var}(\\hat\\mu) + s_{2026}^2}}$$
 
-so that the between-year variance, the error in the estimated mean and the sampling error of 2026 all enter. It is compared with a *t* distribution with *J* − 1 = 4 degrees of freedom. For limit closes p = P4; with *J* − 2 = 3 degrees of freedom p = P3, and with the Paule–Mandel estimator of $\\tau^2$ p = PM.
+so that the between-year variance, the error in the estimated mean and the sampling error of 2026 all enter. It is compared with a *t* distribution with *J* − 1 = 4 degrees of freedom, a small-sample approximation because the between-year variance is estimated from five years; we read the test as a sensitivity analysis. For limit closes p = P4; with *J* − 2 = 3 degrees of freedom p = P3, and with the Paule–Mandel estimator of $\\tau^2$ p = PM.
 
 # Departures from the plans
 
@@ -339,15 +362,17 @@ so that the between-year variance, the error in the estimated mean and the sampl
 
 DECOMP = """# Decomposition of the overnight effect
 
-**Notation.** Event *i* belongs to group *g* (MT, MC, GT, GC), class *c* (closes at the limit or not) and period *q* (before or after). Let $\\bar y_{gcq}$ be the mean signed overnight return in a cell. For a reference period *r*, write each observation as
+**Notation.** Event *i* belongs to group *g* (MT, MC, GT, GC), class *c* (closes at the limit or not) and period *q* (before or after). Let $\\overline{y}_{gcq}$ be the mean signed overnight return in a cell. For a reference period *r*, write each observation in group *g* and class *c* as
 
-$$W_i^r = \\bar y_{g(i)c(i)r}, \\qquad D_i^r = y_i - W_i^r, \\qquad y_i = W_i^r + D_i^r$$
+$$W_i^r = \\overline{y}_{gcr}, \\qquad D_i^r = y_i - W_i^r, \\qquad y_i = W_i^r + D_i^r$$
 
-$W_i^r$ varies within a group only because the class of events changes, so its triple difference is the composition term. $D_i^r$ is the deviation from the reference mean of the same class, so its triple difference is the within term. In raw means, with $p_{gq}$ the share of events closing at the limit and *r* = before, the change in group *g* is
+$W_i^r$ varies within a group only because the class of events changes, so its triple difference is the composition term. $D_i^r$ is the deviation from the reference mean of the same class, so its triple difference is the within term. Let $p_{gq}$ be the share of events closing at the limit, *L* and *N* the limit-close and other classes, and 0 and 1 the periods before and after. In raw means, with *r* = before, the change in group *g* is the composition term $(p_{g1}-p_{g0})(\\overline{y}_{gL0}-\\overline{y}_{gN0})$ plus the within term $p_{g1}\\Delta\\overline{y}_{gL} + (1-p_{g1})\\Delta\\overline{y}_{gN}$:
 
-$$\\Delta \\bar y_g = (p_{g1}-p_{g0})(\\bar y_{gL0}-\\bar y_{gN0}) + \\left[p_{g1}\\Delta\\bar y_{gL} + (1-p_{g1})\\Delta\\bar y_{gN}\\right]$$
+$$\\Delta \\overline{y}_g = (p_{g1}-p_{g0})(\\overline{y}_{gL0}-\\overline{y}_{gN0}) + p_{g1}\\Delta\\overline{y}_{gL} + (1-p_{g1})\\Delta\\overline{y}_{gN}$$
 
-and with *r* = after the weights are the post-reform difference in means and the pre-reform shares. The triple difference of each term is (MT − MC) − (GT − GC).
+With *r* = after it is
+
+$$\\Delta \\overline{y}_g = (p_{g1}-p_{g0})(\\overline{y}_{gL1}-\\overline{y}_{gN1}) + p_{g0}\\Delta\\overline{y}_{gL} + (1-p_{g0})\\Delta\\overline{y}_{gN}$$ The triple difference of each term is (MT − MC) − (GT − GC).
 
 **Algorithm.**
 
@@ -356,7 +381,7 @@ and with *r* = after the weights are the post-reform difference in means and the
 3. For *r* = before and *r* = after, compute $W_i^r$ and $D_i^r$ for every event.
 4. Estimate equation (1) of the paper with $y_i$, $W_i^r$ and $D_i^r$ as dependent variables. Because the regressors are the same, the coefficients on $W_i^r$ and $D_i^r$ add up exactly to the coefficient on $y_i$.
 5. Report both reference periods and their average.
-6. Repeat steps 2 to 5 in 1,999 bootstrap samples of stocks, drawn with replacement within each of the four groups, and take the 2.5th and 97.5th percentiles.
+6. Repeat steps 2 to 5 in 1,999 bootstrap samples of stocks, drawn with replacement within each of the four groups, and take the 2.5th and 97.5th percentiles. A sample that left one of the 16 cells empty would have been dropped; none did, so all 1,999 are used.
 
 The largest discrepancy between the total and the sum of the two parts is below $10^{-13}$."""
 

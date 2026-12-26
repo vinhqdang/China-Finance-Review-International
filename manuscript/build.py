@@ -155,7 +155,7 @@ def table3():
     return md_table("Table 3. Restricted samples",
                     ["Sample and outcome", "2026", "Placebo mean", "Placebo range", "Difference", "Prediction test p"], rows,
                     "Difference: 2026 minus the placebo mean, pooled model. Without spring: 10 April to the last trading day "
-                    "before the event removed in every year. Holm-adjusted p-values for the five outcomes of each sample in brackets, as "
+                    "before the event removed in every year; Table S9 also drops large moves whose next opening falls in that window. Holm-adjusted p-values for the five outcomes of each sample in brackets, as "
                     "in Table 2; upward C1 is part of C1 and was not in the family fixed beforehand. " + STARS)
 
 
@@ -228,7 +228,7 @@ def table_robustness():
     return md_table("Table S9. Robustness within 2026",
                     ["Specification", "Intraday range", "Overnight after large move"], rows,
                     "Triple-difference estimates under the stated change. The overnight column uses all events with a valid "
-                    "next opening price in the same period. Permutation of the board label among warned stocks within exchange "
+                    "next opening price in the same period. Excluding 10 April–3 July drops an event if its day or the next trading day falls in the window (65 fewer observations than in Table 3 of the paper, which uses the event day only, hence −1.489 against −1.476). Permutation of the board label among warned stocks within exchange "
                     f"(9,999 draws), overnight outcome, adjusted mean change of main-board minus growth-board stocks: {perm}. " + STARS)
 
 
