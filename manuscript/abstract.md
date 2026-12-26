@@ -4,7 +4,7 @@
 
 **Design/methodology/approach** – A triple-difference design compares warned and non-warned stocks on the main boards with those on ChiNext and STAR. It is repeated for each year from 2021 to 2025, when no limit changed, to benchmark 2026 against historical variation.
 
-**Findings** – Closes at the limit fell by 19.3 percentage points, 13.4 points more than the average fall in the comparison years (prediction test p = 0.018; 0.089 after multiple-testing adjustment). Overnight continuation after large moves fell by 1.26 points, with the decomposition attributing most of this to fewer moves ending at a limit, but the fall lies within the historical prediction interval and is sensitive to small departures from parallel trends. Falling variance ratios, often read as faster adjustment, recur in all five comparison years but the estimates are much smaller among continuously warned stocks.
+**Findings** – Relative to comparison stocks, closes at the limit fell by 19.3 percentage points, 13.4 points beyond the comparison-year average (prediction test p = 0.018; 0.089 after multiple-testing adjustment). Estimated overnight continuation after large moves fell by 1.26 points, largely reflecting fewer moves ending at a limit, but this lies within the historical prediction interval and is sensitive to small departures from parallel trends. Falls in variance ratios, often read as faster adjustment, recur in all five comparison years but are much smaller among continuously warned stocks.
 
 **Research limitations/implications** – Five placebo years give limited power, and concurrent rule changes cannot be separated.
 
