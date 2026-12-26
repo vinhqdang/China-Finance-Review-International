@@ -2,8 +2,6 @@
 
 Abad, D. and Pascual, R. (2007), “On the Magnet Effect of Price Limits”, *European Financial Management*, Vol. 13 No. 5, pp. 833-852, doi: 10.1111/j.1468-036x.2007.00399.x.
 
-Adcock, C.J., Ye, C., Yin, S. and Zhang, D. (2019), “Price discovery and volatility spillover with price limits in Chinese A-shares market: A truncated GARCH approach”, *Journal of the Operational Research Society*, Vol. 70 No. 10, pp. 1709-1719, doi: 10.1080/01605682.2018.1542973.
-
 Amihud, Y. (2002), “Illiquidity and stock returns: cross-section and time-series effects”, *Journal of Financial Markets*, Vol. 5 No. 1, pp. 31-56, doi: 10.1016/s1386-4181(01)00024-6.
 
 Andersen, T.G., Bollerslev, T., Diebold, F.X. and Labys, P. (2003), “Modeling and Forecasting Realized Volatility”, *Econometrica*, Vol. 71 No. 2, pp. 579-625, doi: 10.1111/1468-0262.00418.
@@ -41,8 +39,6 @@ French, K.R. and Roll, R. (1986), “Stock return variances: The arrival of info
 Greenwald, B.C. and Stein, J.C. (1991), “Transactional Risk, Market Crashes, and the Role of Circuit Breakers”, *The Journal of Business*, Vol. 64 No. 4, pp. 443-462, doi: 10.1086/296547.
 
 Hainmueller, J. (2012), “Entropy Balancing for Causal Effects: A Multivariate Reweighting Method to Produce Balanced Samples in Observational Studies”, *Political Analysis*, Vol. 20 No. 1, pp. 25-46, doi: 10.1093/pan/mpr025.
-
-Ho, D.E., Imai, K., King, G. and Stuart, E.A. (2007), “Matching as Nonparametric Preprocessing for Reducing Model Dependence in Parametric Causal Inference”, *Political Analysis*, Vol. 15 No. 3, pp. 199-236, doi: 10.1093/pan/mpl013.
 
 Holm, S. (1979), “A Simple Sequentially Rejective Multiple Test Procedure”, *Scandinavian Journal of Statistics*, Vol. 6 No. 2, pp. 65-70, available at: https://www.jstor.org/stable/4615733.
 
@@ -111,8 +107,6 @@ Tang, S. (2023), “Price limit performance: New evidence from a quasi-natural e
 Wan, X. and Zhang, J. (2022), “The effect of relaxing daily price limit: Evidence from the ChiNext market of China”, *Economics Letters*, Vol. 215, 110509, doi: 10.1016/j.econlet.2022.110509.
 
 Wan, Y.L., Wang, G.J., Jiang, Z.Q., Xie, W.J. and Zhou, W.X. (2018), “The cooling-off effect of price limits in the Chinese stock markets”, *Physica A: Statistical Mechanics and its Applications*, Vol. 505, pp. 153-163, doi: 10.1016/j.physa.2018.03.066.
-
-Wang, S.S., Xu, K. and Zhang, H. (2019), “A microstructure study of circuit breakers in the Chinese stock markets”, *Pacific-Basin Finance Journal*, Vol. 57, 101174, doi: 10.1016/j.pacfin.2019.101174.
 
 Wong, K.M., Kong, X.W. and Li, M. (2020), “The magnet effect of circuit breakers and its interactions with price limits”, *Pacific-Basin Finance Journal*, Vol. 61, 101325, doi: 10.1016/j.pacfin.2020.101325.
 

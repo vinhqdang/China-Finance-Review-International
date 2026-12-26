@@ -9,7 +9,7 @@ Price limits for risk-warning stocks: the 6 July 2026 widening from 5% to 10% on
 - `results/` – result tables (CSV) and figures
 - `data/` – derived lists (risk-warning spells, matched groups). Market data are not stored; the scripts download them.
 
-The manuscript notes where the analysis departs from, or adds to, the design. Files in `results/` beginning `rev_` are the later, exploratory analyses; the cross-year checks in `14_years.py` were added after the 2024 placebo result was seen. Files beginning `rev2_` come from the second round (`docs/revision_plan_2.md`), whose rules were fixed before the 2021-2023 placebo years were estimated.
+The manuscript notes where the analysis departs from, or adds to, the design. Files in `results/` beginning `rev_` are the later, exploratory analyses; the cross-year checks in `14_years.py` were added after the 2024 placebo result was seen. Files beginning `rev2_` come from the second round (`docs/revision_plan_2.md`), whose rules were fixed before the 2021-2023 placebo years were estimated. Files beginning `rev3_` come from the third (`docs/revision_plan_3.md`).
 
 ## Reproduce
 Python 3 with pandas, numpy, scipy, pyfixest, pyarrow, matplotlib, python-docx; pandoc for the Word files. Run from the repository root:

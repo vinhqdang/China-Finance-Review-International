@@ -455,6 +455,18 @@ cat("wrote", nrow(res), "rows\n")
 """
 
 
+def pretrend_tests(series, n_pre=5):
+    """Joint chi-square test of the pre-event monthly coefficients (January to May; June is the reference)."""
+    rows = []
+    for name, (b, S) in series.items():
+        part, outcome, cov = name.split("|")
+        bb, V = np.asarray(b)[:n_pre], np.asarray(S)[:n_pre, :n_pre]
+        w = float(bb @ np.linalg.solve(V, bb))
+        rows.append({"series": part, "outcome": outcome, "cov": cov, "n_pre": n_pre, "wald": w,
+                     "p": float(stats.chi2.sf(w, n_pre))})
+    return pd.DataFrame(rows)
+
+
 def step_honest(fine_twoway):
     work = os.environ.get("R3_WORK")
     if not work or not os.environ.get("R_LIBS"):
@@ -481,6 +493,7 @@ def step_honest(fine_twoway):
             meta.append({"series": f"{part}|{o}|stock", "min_eig_raw": mn1, "psd_adjusted": adj1})
             meta.append({"series": f"{part}|{o}|twoway", "min_eig_raw": mn2, "psd_adjusted": adj2})
         del FR
+    save(pretrend_tests(series), "rev3_pretrend.csv")
     meta = pd.DataFrame(meta)
     names = list(series)
     # two processes, each with its own input and output; the 2000-point rerun is off for two-way series if asked

@@ -37,6 +37,10 @@ def num(x, d=3):
     return t.replace("-", "−")
 
 
+def pnum(p, d=3):
+    return f"<{10 ** -d:.{d}f}" if p < 10 ** -d else num(p, d)
+
+
 def cell(table, outcome, term="st_main_post", d=3):
     r = row(table, outcome, term)
     return f"{num(r.coef, d)}{stars(r.p)} ({num(r.se, d)})"
@@ -109,6 +113,16 @@ def between(o, variant="full"):
     return x.iloc[0]
 
 
+HB = pd.read_csv(RES / "rev3_holm_between.csv")
+
+
+def holm_between(o, variant="full"):
+    """Holm-adjusted p of the historical prediction test, in brackets; blank for outcomes outside the family."""
+    x = HB[HB.family.str.startswith("cross-year") & (HB.outcome == o) & (HB.variant == variant)]
+    assert len(x) <= 1
+    return f"[{pnum(x.p_between_holm.iloc[0])}]" if len(x) else " "
+
+
 def fmt(r, d=3):
     return f"{num(r.coef, d)}{stars(r.p)} ({num(r.se, d)})"
 
@@ -119,14 +133,14 @@ def table2():
                      ("C1: all days, threshold", "C1"), ("C1, upward moves", "C1_up"), ("C1, downward moves", "C1_dn"),
                      ("C2: all days, no threshold", "C2"), ("Intraday range", "range_w"), ("Absolute return", "abs_ret_w")]:
         v = [single(y, o) for y in YEARS] + [versus_mean(o)]
-        rows.append([label] + [f"{num(x.coef)}{stars(x.p)}" for x in v] + [num(between(o).p)])
-        rows.append([" "] + [f"({num(x.se)})" for x in v] + [" "])
+        rows.append([label] + [f"{num(x.coef)}{stars(x.p)}" for x in v] + [pnum(between(o).p)])
+        rows.append([" "] + [f"({num(x.se)})" for x in v] + [holm_between(o)])
     return md_table("Table 2. Triple-difference estimates in the reform year and five placebo years",
-                    ["Outcome"] + [str(y) for y in YEARS] + ["2026 minus placebo mean", "Between-year p"], rows,
+                    ["Outcome"] + [str(y) for y in YEARS] + ["2026 minus placebo mean", "Prediction test p"], rows,
                     "Coefficient on ST × Main × Post in equation (1), estimated for each year. Returns and ranges are in "
                     "percentage points; closes at limit is a proportion of days. The last two columns "
-                    "test 2026 against the placebo mean, with clustered standard errors and with the between-year t-test "
-                    "(4 degrees of freedom). " + STARS)
+                    "compare 2026 with the placebo mean, using clustered standard errors and the historical prediction test of "
+                    "equation (2); Holm-adjusted p-values for the five outcomes tested together are in brackets. " + STARS)
 
 
 def table3():
@@ -137,23 +151,24 @@ def table3():
             p = [single(y, o, v).coef for y in YEARS[:-1]]
             bt = between(o, v)
             rows.append([f"{vl}: {label}", fmt(single(2026, o, v)), num(bt.placebo_mean),
-                         f"{num(min(p))} to {num(max(p))}", fmt(versus_mean(o, v)), num(bt.p)])
+                         f"{num(min(p))} to {num(max(p))}", fmt(versus_mean(o, v)), f"{pnum(bt.p)} {holm_between(o, v)}".strip()])
     return md_table("Table 3. Restricted samples",
-                    ["Sample and outcome", "2026", "Placebo mean", "Placebo range", "Difference", "Between-year p"], rows,
+                    ["Sample and outcome", "2026", "Placebo mean", "Placebo range", "Difference", "Prediction test p"], rows,
                     "Difference: 2026 minus the placebo mean, pooled model. Without spring: 10 April to the last trading day "
-                    "before the event removed in every year. " + STARS)
+                    "before the event removed in every year. Holm-adjusted p-values in brackets, as in Table 2, with the range as "
+                    "the fifth outcome. " + STARS)
 
 
 def table4():
-    d = pd.read_csv(RES / "rev_decomposition.csv")
-    c = d[(d.outcome == "y_on_w") & (d.table == "A2 cell") & (d.group == "MT")].set_index("period")
+    d = pd.read_csv(RES / "rev3_decomposition.csv")
+    c = d[(d.table == "cells") & (d.component == "MT")].set_index("ordering")
     rows = []
-    for label, col, k, dec in [("Events closing at limit (number)", "n_L", 1, 0), ("Other events (number)", "n_N", 1, 0),
-                               ("Overnight, limit closes (%)", "mean_L", 1, 2), ("Overnight, other events (%)", "mean_N", 1, 2),
-                               ("Overnight, all events (%)", "mean_all", 1, 2)]:
-        rows.append([label, num(c.loc["pre", col] * k, dec), num(c.loc["post", col] * k, dec), " "])
-    f = pd.read_csv(RES / "rev2_decomposition_fe.csv")
-    f = f[(f.table == "decomposition") & f["sample"].str.startswith("decomp_S")]
+    for label, col, dec in [("Events closing at limit (number)", "n_limit_close", 0), ("Other events (number)", "n_other", 0),
+                            ("Overnight, limit closes (%)", "mean_limit_close", 2), ("Overnight, other events (%)", "mean_other", 2),
+                            ("Overnight, all events (%)", "mean_all", 2)]:
+        rows.append([label] + [f"{int(c.loc[q, col]):,}" if dec == 0 else num(c.loc[q, col], dec) for q in ("pre", "post")] + [" "])
+    f = d[(d.table == "decomposition") & (d.outcome == "y_on_all_w")]
+    assert set(f.boot_B.dropna()) == {1999}
 
     def est(method, order, comp):
         x = f[(f.method == method) & (f.ordering == order) & (f.component == comp)]
@@ -167,51 +182,54 @@ def table4():
             rows.append([f"{ml}, {ol}", est(m, o, "composition"), est(m, o, "within"), est(m, "none", "total")])
     return md_table("Table 4. Composition of large-move events and decomposition of the overnight effect",
                     ["Treated stocks", "Before", "After", " "], rows,
-                    "Signed overnight returns, events with complete five-day windows and no ex-date. The lower panel splits the "
-                    "triple difference, in percentage points, with 95% intervals from a stock bootstrap (499 draws).")
+                    "Signed overnight returns after all events with a valid next opening price in the same period. The lower "
+                    "panel splits the triple difference, in percentage points, with 95% intervals from a stock bootstrap "
+                    "(1,999 draws).")
 
 
 def table_robustness():
-    checks = [("Baseline", "H1/H5 main", "H3"),
-              ("Excluding 10 April–3 July", "Val c: drop anticipation", "H3 val a: drop anticipation"),
-              ("All unmatched controls", "Val d: full controls", "H3 val b: full controls"),
-              ("Main board only", "Val e: MT vs MC", "H3 val c: MT vs MC"),
-              ("Against ChiNext/STAR warned only", "Val e: MT vs GT", "H3 val d: MT vs GT"),
-              ("No status change", "Val g: clean window", "H3 val f: clean window"),
-              ("Not winsorised", "Val h: unwinsorised", "H3 check: unwinsorised")]
-    rows = []
-    for label, t, t3 in checks:
-        raw = t == "Val h: unwinsorised"
-        term = None if t.startswith("Val e") else "st_main_post"
-        o = "y_on" if "unwinsorised" in t3 else "y_on_w"
-        rows.append([label, cell(t, "range" if raw else "range_w", term),
-                     cell(t3, o, None if " MT vs " in t3 else "st_main_post")])
-    inc = pd.read_csv(RES / "exploratory_incumbent_regressions.csv")
-    iv = []
-    for out in ["range_w", "y_on_w"]:
-        x = inc[(inc.outcome == out) & inc.table.str.contains("H1" if out == "range_w" else "H3")
-                & ~inc.table.str.contains("(?i)placebo") & (inc.term == "st_main_post")].drop_duplicates(["coef", "se"])
-        assert len(x) == 1, (out, x.table.tolist())
-        iv.append(fmt(x.iloc[0]))
-    rows.append(["Warned since January"] + iv)
-    ex = pd.read_csv(RES / "rev_exchange.csv")
-    co = pd.read_csv(RES / "rev_controls.csv")
-    eb = pd.read_csv(RES / "rev_ebal.csv")
+    """Table S9: range estimates as before, overnight estimates on all events."""
+    q = pd.read_csv(RES / "rev3_robustness.csv")
+    q = q[q.outcome.isin(["y_on_all_w", "y_on"]) & ~q.spec.str.startswith("permutation")]
+    q = q[q.term.isin(["st_main_post", "treated_post", "main_post"])]
 
-    def one(x):
-        assert len(x) >= 1
+    def ov(start):
+        x = q[q.spec.str.startswith(start)]
+        assert len(x) == 1, (start, len(x))
         return fmt(x.iloc[0])
 
-    rows.append(["Size and price controls", cell("EXPLORATORY size/price", "range_w"),
-                 one(co[(co.outcome == "y_on_w") & co.coef.round(3).eq(-1.367)])])
-    for sc, label in [("SH", "Shanghai only"), ("SZ", "Shenzhen only")]:
-        rows.append([label, one(ex[(ex.scope == sc) & (ex.outcome == "range_w")]),
-                     one(ex[(ex.scope == sc) & (ex.outcome == "y_on_w")])])
-    e = eb[(eb.section == "regression") & (eb.weights == "entropy")]
-    rows.append(["Entropy balancing", one(e[e.outcome == "range_w"]), one(e[e.outcome == "y_on_w"])])
+    inc = pd.read_csv(RES / "exploratory_incumbent_regressions.csv")
+    x = inc[(inc.outcome == "range_w") & inc.table.str.contains("H1") & ~inc.table.str.contains("(?i)placebo")
+            & (inc.term == "st_main_post")].drop_duplicates(["coef", "se"])
+    assert len(x) == 1
+    ex = pd.read_csv(RES / "rev_exchange.csv")
+    eb = pd.read_csv(RES / "rev_ebal.csv")
+    e = eb[(eb.section == "regression") & (eb.weights == "entropy") & (eb.outcome == "range_w")]
+
+    def exch(sc):
+        return fmt(ex[(ex.scope == sc) & (ex.outcome == "range_w")].iloc[0])
+
+    rows = [["Baseline", cell("H1/H5 main", "range_w"), ov("baseline")],
+            ["Excluding 10 April–3 July", cell("Val c: drop anticipation", "range_w"), ov("drop anticipation")],
+            ["All unmatched controls", cell("Val d: full controls", "range_w"), ov("all unmatched controls")],
+            ["Main board only", cell("Val e: MT vs MC", "range_w", None), ov("MT vs MC")],
+            ["Against ChiNext/STAR warned only", cell("Val e: MT vs GT", "range_w", None), ov("MT vs GT")],
+            ["No status change", cell("Val g: clean window", "range_w"), ov("clean window")],
+            ["Not winsorised", cell("Val h: unwinsorised", "range"), ov("not winsorised")],
+            ["Warned since January", fmt(x.iloc[0]), ov("warned since January")],
+            ["Size and price controls", cell("EXPLORATORY size/price", "range_w"), ov("size and price controls")],
+            ["Shanghai only", exch("SH"), ov("Shanghai only")],
+            ["Shenzhen only", exch("SZ"), ov("Shenzhen only")],
+            ["Entropy balancing", fmt(e.iloc[0]), ov("entropy balancing")]]
+    pm = pd.read_csv(RES / "rev3_robustness.csv")
+    pm = pm[pm.spec.str.startswith("permutation") & (pm.outcome == "y_on_all_w")]
+    assert len(pm) == 3
+    perm = "; ".join(f"{n} {num(x.coef, 2)} (p = {num(x.p, 4)})" for n, x in zip(("both exchanges", "Shanghai", "Shenzhen"), pm.itertuples()))
     return md_table("Table S9. Robustness within 2026",
                     ["Specification", "Intraday range", "Overnight after large move"], rows,
-                    "Triple-difference estimates under the stated change. The overnight column uses events with complete five-day windows, as in the design note. " + STARS)
+                    "Triple-difference estimates under the stated change. The overnight column uses all events with a valid "
+                    "next opening price in the same period. Permutation of the board label among warned stocks within exchange "
+                    f"(9,999 draws), overnight outcome, adjusted mean change of main-board minus growth-board stocks: {perm}. " + STARS)
 
 
 def figure(n, file, caption, note):
@@ -224,8 +242,8 @@ def manuscript_md():
         "{{TABLE1}}": table1(), "{{TABLE2}}": table2(), "{{TABLE3}}": table3(), "{{TABLE4}}": table4(),
         "{{FIGURE1}}": figure(1, "rev2_fig_years.png", "Triple-difference estimates by year",
                               "Points are estimates with 95% confidence intervals; circles mark the reform year. Shaded areas "
-                              "are 95% prediction intervals for a new year, based on the five placebo estimates."),
-        "{{FIGURE2}}": figure(2, "rev2_fig_logvr.png", "Effect on the log variance ratio by return horizon",
+                              "are model-based 95% prediction intervals for a new year, based on the five placebo estimates."),
+        "{{FIGURE2}}": figure(2, "rev3_fig_logvr.png", "Effect on the log variance ratio by return horizon",
                               "Effect on log k-day variance less the effect on log one-day variance. The shaded area is the "
                               "joint 95% interval for 2026."),
     }.items():
@@ -282,6 +300,8 @@ def style(path, double=True):
             else:
                 t._tbl.tblPr.append(mar)
         for i, r in enumerate(t.rows):
+            trpr = r._tr.get_or_add_trPr()
+            trpr.insert(0, trpr.makeelement(qn("w:cantSplit"), {}))
             for c in r.cells:
                 for p in c.paragraphs:
                     p.paragraph_format.line_spacing = 1.0

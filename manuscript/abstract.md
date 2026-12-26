@@ -1,17 +1,17 @@
 # Abstract
 
-**Purpose** – This study examines whether widening the daily price limit of risk-warning (ST and *ST) stocks on China’s main boards from 5% to 10% on 6 July 2026 reduced the incidence of binding limits and accelerated price adjustment.
+**Purpose** – This study examines whether widening the daily price limit of China’s main-board risk-warning (ST and *ST) stocks from 5% to 10% in July 2026 reduced binding limits and accelerated price adjustment.
 
-**Design/methodology/approach** – A triple-difference design compares warned and non-warned stocks on the main boards with those on ChiNext and STAR. The same design is applied to each year from 2021 to 2025, when no limit changed, so that the 2026 estimates can be judged against ordinary variation between years.
+**Design/methodology/approach** – A triple-difference design compares warned and non-warned stocks on the main boards with those on ChiNext and STAR. It is repeated for each year from 2021 to 2025, when no limit changed, to judge 2026 against ordinary variation between years.
 
-**Findings** – Closes at the limit fell by 19 percentage points, 13 points more than the average placebo year and outside the range expected from past years. Signed overnight returns after large moves fell by 1.26 points, the largest fall in six years, mainly because fewer moves ended at a limit. Clustered inference rejects equality with the placebo mean, but in the full sample the fall lies within the variation between years. Falling variance ratios, often read as faster adjustment, recur in all five placebo years.
+**Findings** – Closes at the limit fell by 19 percentage points, 13 more than the placebo average and unusually large relative to past years (p = 0.018; 0.089 after multiple-testing adjustment). Overnight continuation after large moves fell by 1.26 points, mainly because fewer moves ended at a limit, but lies within historical variation and is fragile to small departures from parallel trends. Falling variance ratios, often read as faster adjustment, recur in every placebo year, a recurrence that largely disappears among continuously warned stocks.
 
-**Research limitations/implications** – Five placebo years give limited power, pre-trends are rejected for several outcomes, and concurrent rule changes cannot be fully separated.
+**Research limitations/implications** – Five placebo years give limited power, and concurrent rule changes cannot be separated.
 
-**Practical implications** – The reform was followed by fewer limit closes and by no change in volatility beyond that of other years. Evidence of faster price adjustment is suggestive.
+**Practical implications** – Limits bound less often, without reliable evidence of higher volatility; evidence of faster price adjustment is suggestive.
 
-**Originality/value** – The study provides early evidence on the 2026 reform and separates policy effects from recurring and year-specific movements in distressed stocks.
+**Originality/value** – Early evidence on the 2026 reform shows how recurring movements and changing sample composition can imitate policy effects.
 
 **Keywords** Price limits, Risk-warning stocks, Price discovery, Placebo tests, Overnight returns, China
 
-**Paper type** Research paper
+**Article classification** Research paper
