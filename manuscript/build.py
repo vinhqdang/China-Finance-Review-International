@@ -343,17 +343,24 @@ TITLE_PAGE = f"""---
 title: "{TITLE}"
 ---
 
-**Author**
+**Authors**
 
-Quang-Vinh Dang
-
-British University Vietnam, Hung Yen, Vietnam
-
-Email: vinh.dq4@buv.edu.vn
-
+Quang-Vinh Dang\\
+British University Vietnam, Hung Yen, Vietnam\\
+Email: vinh.dq4@buv.edu.vn\\
 ORCID: 0000-0002-3877-8024
 
+Son P. Nguyen\\
+University of Economics Ho Chi Minh City (UEH), Vietnam\\
+Email: sonnp.3393@ueh.edu.vn
+
+Thi-Hong-Hanh Nguyen\\
+Banking Academy of Vietnam, Hanoi, Vietnam\\
+Email: hanh.nth1@hvnh.edu.vn
+
 **Corresponding author:** Quang-Vinh Dang (vinh.dq4@buv.edu.vn)
+
+**Author contributions:** Quang-Vinh Dang led the study and prepared the manuscript. Son P. Nguyen and Thi-Hong-Hanh Nguyen reviewed the literature. All authors reviewed and approved the final manuscript.
 
 **Paper type:** Research paper
 """
