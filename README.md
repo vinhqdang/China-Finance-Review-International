@@ -34,8 +34,10 @@ python code/16_placebo_years.py all  # 2021-2023 placebo samples; a long downloa
 python code/17_decomposition_fe.py
 python code/19_inclusion.py
 python code/18_years_all.py         # needs R with HonestDiD 0.2.6 and about 8 GB of memory
-python code/20_figures_years.py
 python code/21_between_logvr.py
+python code/23_main_sample.py
+for s in between honest logvr age exchange; do python code/22_years_sensitivity.py --step $s; done   # honest needs R, see the file header
+python code/20_figures_years.py
 python manuscript/build.py
 python manuscript/build_supplement.py
 ```

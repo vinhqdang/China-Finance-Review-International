@@ -525,24 +525,34 @@ def step_honest(fine_twoway):
 
 
 def check_honest_against_rev2(res):
+    """Breakdowns must agree within 0.02. Bounds at Mbar 0-0.5 must agree within 0.02 unless the rev2 bound is clipped
+    at the edge of its fixed grid (the same value repeats at a larger Mbar); clipped bounds are listed, not asserted."""
     r2 = pd.read_csv(RESULTS / "rev2_honest.csv")
-    ok_all = []
+    worst, clipped = 0.0, []
     for part in ["a", "b"]:
         for o in ["C1", "C2", "C1_up", "limit_close"]:
             key = f"{part}|{o}"
             old = r2[r2["series"] == key]
             new = res[(res["series"] == part) & (res["outcome"] == o) & (res["cov"] == "stock")]
+            rel = old[old["kind"] == "relative_magnitudes"]
             for m in [0.0, 0.25, 0.5]:
-                ob = old[(old["kind"] == "relative_magnitudes") & (old["Mbar"] == m)]
-                nb = new[(new["kind"] == "relative_magnitudes") & (new["Mbar"] == m)]
-                d_lb = abs(float(ob["lb"].iloc[0]) - float(nb["lb"].iloc[0]))
-                d_ub = abs(float(ob["ub"].iloc[0]) - float(nb["ub"].iloc[0]))
-                ok_all.append(max(d_lb, d_ub))
-                check(max(d_lb, d_ub) <= 0.02, f"{key} Mbar={m}: bounds match rev2 (max diff {max(d_lb, d_ub):.4f})")
+                ob = rel[rel["Mbar"] == m].iloc[0]
+                nb = new[(new["kind"] == "relative_magnitudes") & (new["Mbar"] == m)].iloc[0]
+                for side in ["lb", "ub"]:
+                    rep = int((rel[side].round(8) == round(float(ob[side]), 8)).sum()) > 1
+                    d = abs(float(ob[side]) - float(nb[side]))
+                    if rep:
+                        clipped.append(f"{key} Mbar={m} {side}: rev2 {float(ob[side]):.5f} clipped at grid edge; "
+                                       f"new {float(nb[side]):.5f}")
+                    else:
+                        worst = max(worst, d)
+                        check(d <= 0.02, f"{key} Mbar={m} {side}: matches rev2 (diff {d:.4f})")
             obd = float(old[old["kind"] == "breakdown_Mbar"]["value"].iloc[0])
             nbd = float(new[new["kind"] == "breakdown_Mbar"]["value"].iloc[0])
             check(abs(obd - nbd) <= 0.02, f"{key}: breakdown matches rev2 ({obd:.4f} vs {nbd:.4f})")
-    print("largest bound discrepancy vs rev2 (Mbar 0-0.5):", round(max(ok_all), 5), flush=True)
+    for c in clipped:
+        print("rev2 grid-edge clipped (not asserted):", c, flush=True)
+    print("largest unclipped bound discrepancy vs rev2 (Mbar 0-0.5):", round(worst, 5), flush=True)
 
 
 # ------------------------------------------------------------------ step: logvr (C8)
@@ -676,12 +686,30 @@ def spell_file(y):
     return DATA / "st_spells.csv" if y in (2025, 2026) else DATA / f"placebo{y}" / f"st_spells_{y}.csv"
 
 
+AGE_CAL = None
+AGE_IDX = None
+
+
+def age_calendar():
+    """Calendar used only for the warning age: the 2020 weekdays that are trading days (the spell files begin on
+    2 January 2020, before the panel calendar) followed by the patched calendar of stage 18."""
+    excl = set(["2020-01-01", "2020-01-24"] + [f"2020-01-{d:02d}" for d in range(27, 32)]
+               + ["2020-04-06", "2020-05-01", "2020-05-04", "2020-05-05", "2020-06-25", "2020-06-26",
+                  "2020-10-01", "2020-10-02", "2020-10-05", "2020-10-06", "2020-10-07", "2020-10-08"])
+    d20 = [d.strftime("%Y-%m-%d") for d in pd.date_range("2020-01-01", "2020-12-31", freq="B")]
+    d20 = [d for d in d20 if d not in excl]
+    if len(d20) != 243:
+        raise AssertionError(f"2020 trading-day list has {len(d20)} days, expected 243")
+    cal = sorted(set(d20) | set(A.CAL))
+    return cal, {d: i for i, d in enumerate(cal)}
+
+
 def age_of(iv, d, ev, begin):
     """Trading days since the start of the current spell (index in the patched calendar), or a sentinel:
     CENSORED for a spell starting at the first date of the spell file, or for a spell starting before the calendar
     when at least 120 trading days are verifiable (idx(d) >= 120 gives age >= 121); AMBIG when the calendar does not
     verify it; NaN when the date is not warned."""
-    cal, idx = A.CAL, A.CAL_IDX
+    cal, idx = AGE_CAL, AGE_IDX
     hit = None
     for a, b in iv:
         if a <= d <= b:
@@ -740,12 +768,15 @@ def age_table(bund, y):
 
 def step_age():
     t0 = time.time()
+    global AGE_CAL, AGE_IDX
     bund = load_bundles(YEARS)
     print(f"bundles built in {time.time() - t0:.0f} s", flush=True)
+    AGE_CAL, AGE_IDX = age_calendar()
     means, ages_all, info = [], [], []
     for y in YEARS:
         b = bund[y]
         ag, begin = age_table(b, y)
+        check(int((ag["age_bin"] == "ambiguous").sum()) == 0, f"{y}: no stock-day is ambiguous after the 2020 calendar")
         info.append({"year": y, "spell_file_begin": begin, "treated_stock_days": len(ag),
                      "undefined": int((ag["age_bin"] == "undefined").sum()),
                      "ambiguous": int((ag["age_bin"] == "ambiguous").sum()),
@@ -760,8 +791,10 @@ def step_age():
         for grp in ["MT", "GT"]:
             gF = Fm[(Fm["main"] == (1 if grp == "MT" else 0))]
             gE = Em[(Em["main"] == (1 if grp == "MT" else 0))]
-            gF = gF[gF["limit_close"].notna()].assign(period=np.where(gF["date_s"] < ev, "pre", "post"))
-            gE = gE[gE["y_on_all_w"].notna()].assign(period=np.where(gE["date_s"] < ev, "pre", "post"))
+            gF = gF[gF["limit_close"].notna()]
+            gE = gE[gE["y_on_all_w"].notna()]
+            gF = gF.assign(period=np.where(gF["date_s"] < ev, "pre", "post"))
+            gE = gE.assign(period=np.where(gE["date_s"] < ev, "pre", "post"))
             for per in ["pre", "post"]:
                 for bn in BIN_ORDER:
                     fx = gF[(gF["period"] == per) & (gF["age_bin"] == bn)]
@@ -793,6 +826,7 @@ def step_age():
             df = df.merge(ag[["code", "date_s", "age_bin", "age"]], on=["code", "date_s"], how="left")
             df = df.reset_index(drop=True)
             base = Y18.fit_single(df, o, cl)
+            base["n_input"] = int(df[[o, "st_main_post", "code", "mkt_fe", "tr_fe"] + cl].dropna().shape[0])
             base_fits[o][y] = base
             # validation against rev2_years (full sample, all, single-year)
             r2 = singles_of(v, "full", "all", o).loc[y]
@@ -815,7 +849,7 @@ def step_age():
             for y in YEARS:
                 f = fits[y]
                 out.append({"table": "single-year", "outcome": o, "version": version, "year": y, "term": "st_main_post",
-                            "coef": f["coef"], "se": f["se"], "p": f["p"], "N": f["N"], "n_input": f["n_input"]})
+                            "coef": f["coef"], "se": f["se"], "p": f["p"], "N": f["N"], "n_input": f.get("n_input", np.nan)})
     # summaries: placebo mean, mean test, sign count, between-year test (18.between_row)
     summ = []
     for o in outs:
@@ -962,11 +996,15 @@ def main():
     ap.add_argument("--step", required=True, choices=["between", "honest", "logvr", "age", "exchange"])
     ap.add_argument("--fine-twoway", choices=["yes", "no"], default="yes",
                     help="run the 2000-point rerun for the two-way series (default yes)")
+    ap.add_argument("--check-honest", action="store_true",
+                    help="with --step honest: only compare the existing results/rev3_honest.csv with rev2")
     args = ap.parse_args()
     RESULTS.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     if args.step == "between":
         step_between()
+    elif args.step == "honest" and args.check_honest:
+        check_honest_against_rev2(pd.read_csv(RESULTS / "rev3_honest.csv"))
     elif args.step == "honest":
         res = step_honest(fine_twoway=args.fine_twoway == "yes")
         check_honest_against_rev2(res)

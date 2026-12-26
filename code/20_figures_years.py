@@ -1,6 +1,6 @@
 """Figures for the cross-year comparison: estimates by year, and variance-ratio effects by horizon.
 
-Usage (repository root):  python3 code/20_figures_years.py   (reads results/rev2_years.csv, rev2_between.csv, rev2_logvr.csv)
+Usage (repository root):  python3 code/20_figures_years.py   (reads results/rev2_years.csv, rev2_between.csv, rev3_logvr.csv)
 """
 from pathlib import Path
 
@@ -37,7 +37,8 @@ for ax, (o, title, k) in zip(axes.flat, panels):
 fig.tight_layout()
 fig.savefig(RES / "rev2_fig_years.png", dpi=300)
 
-v = pd.read_csv(RES / "rev2_logvr.csv")
+v = pd.read_csv(RES / "rev3_logvr.csv")
+v = v[v.variant == "full"]
 fig, ax = plt.subplots(figsize=(6.4, 3.6))
 ks = [2, 3, 5, 10, 20]
 r = v[v.year == 2026].set_index("k").loc[ks]
@@ -52,4 +53,4 @@ ax.set_xlabel("Return horizon (trading days)")
 ax.set_ylabel("Effect on log variance ratio")
 ax.legend(frameon=False, fontsize=8, ncol=2, loc="lower left")
 fig.tight_layout()
-fig.savefig(RES / "rev2_fig_logvr.png", dpi=300)
+fig.savefig(RES / "rev3_fig_logvr.png", dpi=300)
