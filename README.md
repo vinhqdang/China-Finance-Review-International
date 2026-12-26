@@ -7,7 +7,8 @@ Price limits for risk-warning stocks: the 6 July 2026 widening from 5% to 10% on
 - `docs/` – research design (recorded before estimation), implementation notes and the plan for analyses added after review
 - `code/` – data download, panel construction, analysis and figures
 - `results/` – result tables (CSV) and figures
-- `data/` – derived lists (risk-warning spells, matched groups). Market data are not stored; the scripts download them.
+- `data/` – derived lists (risk-warning spells, matched groups). The unpacked market data are not tracked.
+- `data_archive/` – raw downloads and processed panels, compressed and split into parts; see `data_archive/README.txt` for how to join them
 
 The manuscript notes where the analysis departs from, or adds to, the design. Files in `results/` beginning `rev_` are the later, exploratory analyses; the cross-year checks in `14_years.py` were added after the 2024 placebo result was seen. Files beginning `rev2_` come from the second round (`docs/revision_plan_2.md`), whose rules were fixed before the 2021-2023 placebo years were estimated. Files beginning `rev3_` come from the third (`docs/revision_plan_3.md`). Files beginning `rev4_` come from the fourth (`docs/revision_plan_4.md`). Files beginning `rev5_` fix the time since the warning at the freeze date (step 25).
 
