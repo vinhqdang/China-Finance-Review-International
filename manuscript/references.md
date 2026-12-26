@@ -34,6 +34,8 @@ Du, Y.D., Liu, Q. and Rhee, S.G. (2009), “An analysis of the magnet effect und
 
 Feng, W., Lau, W.Y. and Goh, L.T. (2026), “Price Limit Expansion and Stock Market Quality: Evidence From the Growth Enterprise Market of Shenzhen Stock Exchange”, *SAGE Open*, Vol. 16 No. 4, 21582440261508168, doi: 10.1177/21582440261508168.
 
+Ferman, B. and Pinto, C. (2019), “Inference in Differences-in-Differences with Few Treated Groups and Heteroskedasticity”, *The Review of Economics and Statistics*, Vol. 101 No. 3, pp. 452-467, doi: 10.1162/rest_a_00759.
+
 French, K.R. and Roll, R. (1986), “Stock return variances: The arrival of information and the reaction of traders”, *Journal of Financial Economics*, Vol. 17 No. 1, pp. 5-26, doi: 10.1016/0304-405x(86)90004-8.
 
 Greenwald, B.C. and Stein, J.C. (1991), “Transactional Risk, Market Crashes, and the Role of Circuit Breakers”, *The Journal of Business*, Vol. 64 No. 4, pp. 443-462, doi: 10.1086/296547.
@@ -47,8 +49,6 @@ Hsieh, P.H., Kim, Y.H. and Yang, J.J. (2009), “The magnet effect of price limi
 Hsieh, T.Y., Chiao, C.H. and Lin, C.F. (2025), “The Impacts of Widening the Price Limit: Information Transmission, Price Errors, and the Lead-Lag Relationship”, *SAGE Open*, Vol. 15 No. 4, 21582440251367806, doi: 10.1177/21582440251367806.
 
 Huang, Y.S., Fu, T.W. and Ke, M.C. (2001), “Daily price limits and stock price behavior: evidence from the Taiwan stock exchange”, *International Review of Economics & Finance*, Vol. 10 No. 3, pp. 263-288, doi: 10.1016/s1059-0560(00)00082-4.
-
-Jia, S., An, Y., Yang, L. and Zhou, F. (2024), “Price limit relaxation and stock price crash risk: Evidence from China”, *Finance Research Letters*, Vol. 59, 104715, doi: 10.1016/j.frl.2023.104715.
 
 Kim, K.A. and Park, J. (2010), “Why Do Price Limits Exist in Stock Markets? A Manipulation‐Based Explanation”, *European Financial Management*, Vol. 16 No. 2, pp. 296-318, doi: 10.1111/j.1468-036x.2008.00456.x.
 
@@ -70,8 +70,6 @@ Lo, A.W. and MacKinlay, A.C. (1988), “Stock Market Prices Do Not Follow Random
 
 Luo, Y., Ren, H. and Yang, H. (2024), “Price limits, informed trading, and information consumption”, *Research in International Business and Finance*, Vol. 71, 102416, doi: 10.1016/j.ribaf.2024.102416.
 
-Ma, Y., Qian, W. and Luan, Z. (2021), “Could increasing price limits reduce up limit herding? Evidence from China's capital market reform”, *Finance Research Letters*, Vol. 42, 101909, doi: 10.1016/j.frl.2020.101909.
-
 MacKinnon, J.G. and Webb, M.D. (2020), “Randomization inference for difference-in-differences with few treated clusters”, *Journal of Econometrics*, Vol. 218 No. 2, pp. 435-450, doi: 10.1016/j.jeconom.2020.04.024.
 
 Olden, A. and Møen, J. (2022), “The triple difference estimator”, *The Econometrics Journal*, Vol. 25 No. 3, pp. 531-553, doi: 10.1093/ectj/utac010.
@@ -84,6 +82,8 @@ Qi, B. (2023), “Effectiveness of price limits: Evidence from China’s ChiNext
 
 Rambachan, A. and Roth, J. (2023), “A More Credible Approach to Parallel Trends”, *The Review of Economic Studies*, Vol. 90 No. 5, pp. 2555-2591, doi: 10.1093/restud/rdad018.
 
+Ronen, T. (1997), “Tests and Properties of Variance Ratios in Microstructure Studies”, *The Journal of Financial and Quantitative Analysis*, Vol. 32 No. 2, pp. 183-204, doi: 10.2307/2331172.
+
 Roth, J. (2022), “Pretest with Caution: Event-Study Estimates after Testing for Parallel Trends”, *American Economic Review: Insights*, Vol. 4 No. 3, pp. 305-322, doi: 10.1257/aeri.20210236.
 
 Santos Silva, J.M.C. and Tenreyro, S. (2006), “The Log of Gravity”, *Review of Economics and Statistics*, Vol. 88 No. 4, pp. 641-658, doi: 10.1162/rest.88.4.641.
@@ -92,7 +92,9 @@ Seasholes, M.S. and Wu, G. (2007), “Predictable behavior, profits, and attenti
 
 Shanghai Stock Exchange (2025), “Public consultation on adjusting the price limit of main-board risk-warning stocks” (in Chinese), 27 June, available at: https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20250627_10783267.shtml (accessed 25 December 2026).
 
-Shanghai Stock Exchange (2026), “Revised trading rules of the Shanghai Stock Exchange released” (in Chinese), 24 April, available at: https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20260424_10816474.shtml (accessed 25 December 2026).
+Shanghai Stock Exchange (2026a), “Revised trading rules of the Shanghai Stock Exchange released” (in Chinese), 24 April, available at: https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20260424_10816474.shtml (accessed 25 December 2026).
+
+Shanghai Stock Exchange (2026b), “Member management guide No. 2: required clauses of risk disclosure statements (November 2026 revision)” (in Chinese), 16 November, available at: https://www.sse.com.cn/lawandrules/guide2025/hyznlc/c/c_20261116_10837893.shtml (accessed 26 December 2026).
 
 Shenzhen Stock Exchange (2026a), “Notice on issuing the Shenzhen Stock Exchange Trading Rules (2026 revision)” (in Chinese), 24 April, available at: https://www.szse.cn/lawrules/rule/trade/current/t20260424_620190.html (accessed 25 December 2026).
 
@@ -105,10 +107,6 @@ Sun, P.W. and Cai, Y. (2024), “Influence of a wider trading range on stock pri
 Tang, S. (2023), “Price limit performance: New evidence from a quasi-natural experiment in China's ChiNext market”, *International Review of Financial Analysis*, Vol. 89, 102747, doi: 10.1016/j.irfa.2023.102747.
 
 Wan, X. and Zhang, J. (2022), “The effect of relaxing daily price limit: Evidence from the ChiNext market of China”, *Economics Letters*, Vol. 215, 110509, doi: 10.1016/j.econlet.2022.110509.
-
-Wan, Y.L., Wang, G.J., Jiang, Z.Q., Xie, W.J. and Zhou, W.X. (2018), “The cooling-off effect of price limits in the Chinese stock markets”, *Physica A: Statistical Mechanics and its Applications*, Vol. 505, pp. 153-163, doi: 10.1016/j.physa.2018.03.066.
-
-Wong, K.M., Kong, X.W. and Li, M. (2020), “The magnet effect of circuit breakers and its interactions with price limits”, *Pacific-Basin Finance Journal*, Vol. 61, 101325, doi: 10.1016/j.pacfin.2020.101325.
 
 Zhang, X., Li, X., Hao, J. and Li, P. (2023), “Price limit change and magnet effect: The role of investor attention”, *Finance Research Letters*, Vol. 53, 103577, doi: 10.1016/j.frl.2022.103577.
 

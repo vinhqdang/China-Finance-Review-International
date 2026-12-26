@@ -147,7 +147,7 @@ def table3():
     rows = []
     for v, vl in [("without_spring", "Without spring"), ("warned_since_jan", "Warned since January")]:
         for label, o in [("Closes at limit", "limit_close"), ("Overnight after large move", "y_on_all_w"), ("C1", "C1"),
-                         ("C1, upward moves", "C1_up"), ("C2", "C2")]:
+                         ("C1, upward moves", "C1_up"), ("C2", "C2"), ("Intraday range", "range_w")]:
             p = [single(y, o, v).coef for y in YEARS[:-1]]
             bt = between(o, v)
             rows.append([f"{vl}: {label}", fmt(single(2026, o, v)), num(bt.placebo_mean),
@@ -155,8 +155,8 @@ def table3():
     return md_table("Table 3. Restricted samples",
                     ["Sample and outcome", "2026", "Placebo mean", "Placebo range", "Difference", "Prediction test p"], rows,
                     "Difference: 2026 minus the placebo mean, pooled model. Without spring: 10 April to the last trading day "
-                    "before the event removed in every year. Holm-adjusted p-values in brackets, as in Table 2, with the range as "
-                    "the fifth outcome. " + STARS)
+                    "before the event removed in every year. Holm-adjusted p-values for the five outcomes of each sample in brackets, as "
+                    "in Table 2; upward C1 is part of C1 and was not in the family fixed beforehand. " + STARS)
 
 
 def table4():

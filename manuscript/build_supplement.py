@@ -95,7 +95,14 @@ def s4():
                      pnum(q["p_pooled_contrast"], 4), pnum(q["p_pooled_holm"], 4)])
     t = md_table("Table S4a. 2026 against the placebo years: raw and Holm-adjusted p-values",
                  ["Sample and outcome", "2026 minus placebo mean", "Prediction test: raw", "Adjusted", "Clustered: raw", "Adjusted"], rows,
-                 "Families: five outcomes in each sample, and the two directional tests.")
+                 "Families: five outcomes in each sample, and the two directional tests. If the 15 prediction tests of the three samples form one "
+                 "family, only C1 without spring stays below 5% (H15).")
+    h15 = pd.read_csv(RES / "rev4_holm15.csv")
+    lo = h15[h15.p_holm_15 < 0.05]
+    assert len(lo) == 1 and (lo.variant.iloc[0], lo.outcome.iloc[0]) == ("without_spring", "C1")
+    lc = h15[h15.outcome == "limit_close"].set_index("variant").p_holm_15
+    t = t.replace("H15", f"adjusted p = {pnum(lo.p_holm_15.iloc[0])}; limit closes: {pnum(lc['full'])} in the full sample, "
+                  f"{pnum(lc['without_spring'])} without spring and {pnum(lc['warned_since_jan'])} warned since January")
     w = pd.read_csv(RES / "rev3_holm_2026.csv")
     wn = {"C1": "C1", "C2": "C2", "C3": "overnight share of variance", "abs_ret_w": "absolute return", "range_w": "intraday range",
           "rv_sqrt_w": "realised volatility", "log_turnover_w": "log turnover", "ln_amihud_w": "log Amihud ratio",
@@ -270,6 +277,66 @@ def s13():
                     "The overnight column uses events with complete five-day windows, as specified there. " + STARS)
 
 
+def s14():
+    d = pd.read_csv(RES / "rev4_logvr_diff.csv")
+    rows = []
+    for v in ("warned_since_jan", "without_spring"):
+        for k in (2, 3, 5, 10, 20):
+            x = d[(d.variant == v) & (d.k == k) & (d.year.astype(str) == "placebo_mean")]
+            z = d[(d.variant == v) & (d.k == k) & (d.year.astype(str) == "2026")]
+            assert len(x) == len(z) == 1
+            x, z = x.iloc[0], z.iloc[0]
+            rows.append([f"{VL[v]}: {k}", num(x.full, 2), num(x.restricted, 2), num(x["diff"], 2), f"[{num(x.lo, 2)}, {num(x.hi, 2)}]",
+                         f"[{num(x.pct_lo, 2)}, {num(x.pct_hi, 2)}]", pnum(x.t_p), f"{num(z['diff'], 2)} [{num(z.lo, 2)}, {num(z.hi, 2)}]"])
+    a = md_table("Table S14a. Restricted sample minus full sample: effect on the log variance ratio",
+                 ["Sample: horizon", "Full, placebo mean", "Restricted, placebo mean", "Difference", "95% interval", "Percentile interval", "t test p", "Difference in 2026"],
+                 rows, "Both samples are recomputed in each of 1,999 bootstrap draws with the same stock weights and date blocks; the first interval is the "
+                 "estimate plus or minus 1.96 bootstrap standard errors. The t test uses the five annual differences (4 degrees of freedom). In the sample "
+                 "without spring a few draws (NUNDEF at most) leave a group empty and are dropped.")
+    a = a.replace("NUNDEF", str(int(d.n_undefined.max())))
+    s = pd.read_csv(RES / "rev4_logvr_length_summary.csv").set_index(["version", "variant", "k"])
+    rows = []
+    for ver, vl in [("minobs_40", "At least 40 observations (baseline)"), ("minobs_60", "At least 60"), ("minobs_80", "At least 80"), ("minobs_100", "At least 100"),
+                    ("equal_windows", "Equal numbers before and after"), ("bias_corrected", "Corrected for simulated bias"),
+                    ("short_history", "Histories cut to newly warned entry dates")]:
+        for v in ("full", "warned_since_jan"):
+            if (ver, v, 10) not in s.index:
+                continue
+            r = [f"{vl}; {VL[v][0].lower() + VL[v][1:]}"]
+            for k in (5, 10, 20):
+                m = s.loc[(ver, v, k)]
+                r += [f"{num(m.placebo_mean, 2)} ({pnum(m.mean_p, 2)})", num(m.b2026, 2)]
+            rows.append(r)
+    w = pd.read_csv(RES / "rev4_newly_warned.csv")
+    w = w[w.group == "MT+GT"].set_index("year")
+    b = md_table("Table S14b. Length of the return history and the log variance-ratio effect",
+                 ["Version; sample", "5 days: placebo mean (p)", "2026", "10 days: placebo mean (p)", "2026", "20 days: placebo mean (p)", "2026"], rows,
+                 f"p-values test a zero mean over the five placebo years. Newly warned stocks have a median of {int(w.median_pre_obs.min())} to {int(w.median_pre_obs.max())} "
+                 f"pre-event returns, continuously warned stocks {int(w.median_pre_obs_stable.min())} to {int(w.median_pre_obs_stable.max())}, so a minimum of 60 or more "
+                 "also removes most newly warned stocks and cannot by itself separate length from entry. Equal numbers: the last n returns before and the first n after "
+                 "the event, n being the smaller of the two counts. Simulated bias: mean effect in 500 replications in which each stock's returns are independent "
+                 "draws from its own demeaned returns, with the actual pattern of missing days. Histories cut: the pre-event history of each continuously warned "
+                 "stock starts on an entry date drawn from those of the newly warned stocks of the same year; average over 200 assignments.")
+    return a + "\n\n" + b
+
+
+HIST = """# Historical prediction test with random effects
+
+Annual placebo estimates are modelled as $b_y = \\mu + u_y + e_y$ with $u_y \\sim N(0,\\tau^2)$ and $e_y \\sim N(0, s_y^2)$, where $s_y$ is the clustered standard error of year *y*. The between-year variance $\\tau^2$ is estimated by restricted maximum likelihood on the five placebo years; 2026 is not used. With weights $w_y = 1/(\\hat\\tau^2 + s_y^2)$, the mean is $\\hat\\mu = \\sum w_y b_y / \\sum w_y$ and $\\mathrm{Var}(\\hat\\mu) = 1/\\sum w_y$. The statistic for a new year is
+
+$$t_{RE} = \\frac{b_{2026} - \\hat\\mu}{\\sqrt{\\hat\\tau^2 + \\mathrm{Var}(\\hat\\mu) + s_{2026}^2}}$$
+
+so that the between-year variance, the error in the estimated mean and the sampling error of 2026 all enter. It is compared with a *t* distribution with *J* − 1 = 4 degrees of freedom. For limit closes p = P4; with *J* − 2 = 3 degrees of freedom p = P3, and with the Paule–Mandel estimator of $\\tau^2$ p = PM.
+
+# Departures from the plans
+
+- The event definition adds closes at the rounded 5% limit price to the 4.9% threshold of the design note.
+- The main overnight sample drops the five-day condition of the design note (Table S1b compares the two).
+- A rule written before the 2021–2023 estimates would have labelled 2024 a year-specific shock when an outcome did not recur and 2024 did not differ significantly from 2026. It is withdrawn, because failure to reject is not evidence of similarity.
+- A later rule treated sample entry as a leading explanation of the variance-ratio pattern if, among stocks warned since January, the 10-day placebo mean was less than half its full-sample size or no longer differed from zero at 5%. Both conditions were met (−0.11, p = 0.33), but neither compares the two samples directly. The rule is replaced by the test in Table S14a, under which the attenuation is described as a pattern in the estimates.
+- The placebo years 2021–2024, the restricted samples and Tables S3 to S7 and S9 to S14 other than the checks named in the design note were added after the first results were known."""
+
+
 DECOMP = """# Decomposition of the overnight effect
 
 **Notation.** Event *i* belongs to group *g* (MT, MC, GT, GC), class *c* (closes at the limit or not) and period *q* (before or after). Let $\\bar y_{gcq}$ be the mean signed overnight return in a cell. For a reference period *r*, write each observation as
@@ -294,8 +361,14 @@ and with *r* = after the weights are the post-reform difference in means and the
 The largest discrepancy between the total and the sum of the two parts is below $10^{-13}$."""
 
 
+def hist():
+    r = pd.read_csv(RES / "rev3_random_effects.csv")
+    r = r[(r.variant == "full") & (r.outcome == "limit_close")].iloc[0]
+    return HIST.replace("= P4", f"= {pnum(r.p_df4_reml)}").replace("= P3", f"= {pnum(r.p_df3_reml)}").replace("= PM", f"= {pnum(r.p_df4_pm)}")
+
+
 if __name__ == "__main__":
     md = (f"---\ntitle: \"Supplementary material: {TITLE}\"\n---\n\n"
-          + "\n\n".join([s1(), s2(), s3(), s4(), s5(), s6(), s8(), table_robustness(), s10(), s11(), s12(), s13(), DECOMP]) + "\n")
+          + "\n\n".join([s1(), s2(), s3(), s4(), s5(), s6(), s8(), table_robustness(), s10(), s11(), s12(), s13(), s14(), hist(), DECOMP]) + "\n")
     build(md, "supplementary_anonymised.docx", double=False)
     print("supplement built")
