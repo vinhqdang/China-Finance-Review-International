@@ -3,7 +3,7 @@ risk-warning price-limit reform against every placebo year that passes the inclu
 
 Run from the repository root:
     python3 code/18_years_all.py [--years 2024 2025] [--out results] [--validation results/rev2_inclusion.csv]
-                                 [--B 499] [--skip-honest]
+                                 [--B 499] [--skip-honest] [--logvr-only]
 
 Placebo panels (same schema; construction as 11_placebo2024.py)
   2025        data/panel_2025.parquet                 pseudo-event 7 Jul 2025
@@ -816,6 +816,7 @@ def main():
     ap.add_argument("--validation", type=Path, default=ROOT / "results" / "rev2_inclusion.csv")
     ap.add_argument("--B", type=int, default=499, help="bootstrap draws for B6 (plan: 499)")
     ap.add_argument("--skip-honest", action="store_true", help="skip the HonestDiD step (B3)")
+    ap.add_argument("--logvr-only", action="store_true", help="run only the B6 bootstrap, one year at a time")
     args = ap.parse_args()
     t0 = time.time()
     args.out.mkdir(parents=True, exist_ok=True)
@@ -837,6 +838,13 @@ def main():
 
     raws = {y: load_raw(y) for y in [REFORM] + used}
     patch_calendar(raws)
+    if args.logvr_only:
+        vrows = []
+        for y in [REFORM] + used:
+            vrows += vr_block(build(y, raws.pop(y)), args.B)
+            print(f"log VR bootstrap {y} done in {time.time() - t0:.0f} s")
+        pd.DataFrame(vrows).to_csv(args.out / "rev2_logvr.csv", index=False)
+        return
     bundles = {}
     for y in [REFORM] + used:
         bundles[y] = build(y, raws[y])
