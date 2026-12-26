@@ -1,0 +1,27 @@
+table,method,sample,outcome,ordering,component,estimate,boot_se,boot_ci_lo,boot_ci_hi,boot_B,boot_valid_draws,clust_se,clust_p,clust_ci_lo,clust_ci_hi,N,n_stocks,n_dates,check,value,detail
+decomposition,FE regression,"decomp_S (window_ok, not ex-date, y_on notna)",y_on_w,none,total,-1.340871594838552,0.24054448205553464,-1.7961577138375602,-0.8273572919814463,499.0,499.0,0.24062356087785125,7.115828193349216e-08,-1.815024229920618,-0.8667189597564857,30591.0,1259.0,227.0,,,
+decomposition,FE regression,"decomp_S (window_ok, not ex-date, y_on notna)",y_on_w,V1 (pre means),composition,-1.4553117485812386,0.27552908305499524,-1.9728699704575225,-0.8596861626942449,499.0,499.0,0.14042301035700797,0.0,-1.7320175713361885,-1.1786059258262886,30591.0,1259.0,227.0,,,
+decomposition,FE regression,"decomp_S (window_ok, not ex-date, y_on notna)",y_on_w,V1 (pre means),within,0.11444015374268354,0.30424149141455265,-0.4923275816046409,0.6822878132703898,499.0,499.0,0.2119685717249622,0.5898030308928726,-0.30324735977970496,0.532127667265072,30591.0,1259.0,227.0,,,
+decomposition,FE regression,"decomp_S (window_ok, not ex-date, y_on notna)",y_on_w,V2 (post means),composition,-2.127037753922064,0.1720431651107171,-2.467752876446157,-1.783446481759863,499.0,499.0,0.08066749790065346,0.0,-2.2859943687919113,-1.9680811390522166,30591.0,1259.0,227.0,,,
+decomposition,FE regression,"decomp_S (window_ok, not ex-date, y_on notna)",y_on_w,V2 (post means),within,0.7861661590835068,0.31628821751534825,0.17396884197125043,1.403739561650099,499.0,499.0,0.22501774999286825,0.0005728438619327925,0.3427650278305414,1.2295672903364723,30591.0,1259.0,227.0,,,
+decomposition,FE regression,"decomp_S (window_ok, not ex-date, y_on notna)",y_on_w,"avg(V1,V2)",composition,-1.7911747512516514,0.15495541593039558,-2.0709183973504293,-1.4946301280390422,499.0,499.0,,,,,,,,,,
+decomposition,FE regression,"decomp_S (window_ok, not ex-date, y_on notna)",y_on_w,"avg(V1,V2)",within,0.4503031564130952,0.2599118670040591,-0.03873267362907774,0.9851907244078496,499.0,499.0,,,,,,,,,,
+decomposition,raw means,"decomp_S (window_ok, not ex-date, y_on notna)",y_on_w,none,total,-1.4990862808842174,0.2815352788257413,-1.9938218905568827,-0.9182509480983342,499.0,499.0,,,,,,,,,,
+decomposition,raw means,"decomp_S (window_ok, not ex-date, y_on notna)",y_on_w,V1 (pre means),composition,-1.475267184308047,0.2807015960168531,-1.9946404985846216,-0.8810787288251208,499.0,499.0,,,,,,,,,,
+decomposition,raw means,"decomp_S (window_ok, not ex-date, y_on notna)",y_on_w,V1 (pre means),within,-0.02381909657617015,0.30962222326610267,-0.6256585928622216,0.5380691136696926,499.0,499.0,,,,,,,,,,
+decomposition,raw means,"decomp_S (window_ok, not ex-date, y_on notna)",y_on_w,V2 (post means),composition,-2.1427423698041657,0.15666056160694675,-2.4541897961323795,-1.8203577632470613,499.0,499.0,,,,,,,,,,
+decomposition,raw means,"decomp_S (window_ok, not ex-date, y_on notna)",y_on_w,V2 (post means),within,0.643656088919949,0.3473436477053135,0.025644537683132795,1.33326994915917,499.0,499.0,,,,,,,,,,
+decomposition,raw means,"decomp_S (window_ok, not ex-date, y_on notna)",y_on_w,"avg(V1,V2)",composition,-1.8090047770561064,0.15561964853267812,-2.1104507645436525,-1.5102453646464302,499.0,499.0,,,,,,,,,,
+decomposition,raw means,"decomp_S (window_ok, not ex-date, y_on notna)",y_on_w,"avg(V1,V2)",within,0.3099184961718894,0.28426445714416465,-0.21420796290710248,0.8989158307644024,499.0,499.0,,,,,,,,,,
+decomposition,FE regression,"full_event (window_ok, H3)",y_on_w,none,total,-1.3450402522679539,,,,,,0.23971620485514294,5.8569281868869894e-08,-1.8174049275693769,-0.8726755769665309,30648.0,1259.0,227.0,,,
+identity,,,,,,,,,,,,,,,,,,,"N equal across total, W1, D1, W2, D2 regressions",1.0,"{'total': 30591, 'V1_comp': 30591, 'V1_within': 30591, 'V2_comp': 30591, 'V2_within': 30591}"
+identity,,,,,,,,,,,,,,,,,,,"FE coef total - (V1 composition + V1 within), regression",3.1086244689504383e-15,should be 0 (linearity of OLS in the outcome)
+identity,,,,,,,,,,,,,,,,,,,"FE coef total - (V2 composition + V2 within), regression",5.10702591327572e-15,should be 0 (linearity of OLS in the outcome)
+identity,,,,,,,,,,,,,,,,,,,raw-mean total - (V1 composition + V1 within),-2.220446049250313e-16,exact identity on raw means
+identity,,,,,,,,,,,,,,,,,,,raw-mean total - (V2 composition + V2 within),-6.661338147750939e-16,exact identity on raw means
+check,,,,,,,,,,,,,,,,,,,raw-mean point total minus results/rev_decomposition.csv,2.6645352591003757e-15,"should be 0 (same sample, same definitions)"
+check,,,,,,,,,,,,,,,,,,,raw-mean point V1_composition minus results/rev_decomposition.csv,1.5543122344752192e-15,"should be 0 (same sample, same definitions)"
+check,,,,,,,,,,,,,,,,,,,raw-mean point V1_within minus results/rev_decomposition.csv,1.4502288259166107e-15,"should be 0 (same sample, same definitions)"
+check,,,,,,,,,,,,,,,,,,,raw-mean point V2_composition minus results/rev_decomposition.csv,2.220446049250313e-15,"should be 0 (same sample, same definitions)"
+check,,,,,,,,,,,,,,,,,,,raw-mean point V2_within minus results/rev_decomposition.csv,8.881784197001252e-16,"should be 0 (same sample, same definitions)"
+check,,,,,,,,,,,,,,,,,,,valid bootstrap draws (of B),499.0,B = 499; draws with an empty cell are dropped (same rule as 09)

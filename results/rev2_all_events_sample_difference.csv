@@ -1,0 +1,64 @@
+year,item,value
+2026,events in old window sample (H3),30656.0
+2026,"events with valid next open, same period (all events)",32106.0
+2026,old-sample events missing from new sample (should be 0),0.0
+2026,added events (new minus old),1450.0
+2026,max |y_on old - y_on new| on common events (should be 0),0.0
+2026,"added: group MT, pre, limit_close=0",2.0
+2026,"added: group MT, pre, limit_close=1",269.0
+2026,"added: group MT, post, limit_close=0",76.0
+2026,"added: group MT, post, limit_close=1",68.0
+2026,"added: group MC, pre, limit_close=0",241.0
+2026,"added: group MC, pre, limit_close=1",120.0
+2026,"added: group MC, post, limit_close=0",158.0
+2026,"added: group MC, post, limit_close=1",87.0
+2026,"added: group GT, pre, limit_close=0",41.0
+2026,"added: group GT, pre, limit_close=1",9.0
+2026,"added: group GT, post, limit_close=0",49.0
+2026,"added: group GT, post, limit_close=1",7.0
+2026,"added: group GC, pre, limit_close=0",177.0
+2026,"added: group GC, pre, limit_close=1",11.0
+2026,"added: group GC, post, limit_close=0",128.0
+2026,"added: group GC, post, limit_close=1",4.0
+2025,events in old window sample (H3),21494.0
+2025,"events with valid next open, same period (all events)",22318.0
+2025,old-sample events missing from new sample (should be 0),0.0
+2025,added events (new minus old),824.0
+2025,max |y_on old - y_on new| on common events (should be 0),0.0
+2025,"added: group MT, pre, limit_close=0",1.0
+2025,"added: group MT, pre, limit_close=1",94.0
+2025,"added: group MT, post, limit_close=0",5.0
+2025,"added: group MT, post, limit_close=1",118.0
+2025,"added: group MC, pre, limit_close=0",84.0
+2025,"added: group MC, pre, limit_close=1",83.0
+2025,"added: group MC, post, limit_close=0",139.0
+2025,"added: group MC, post, limit_close=1",120.0
+2025,"added: group GT, pre, limit_close=0",22.0
+2025,"added: group GT, pre, limit_close=1",3.0
+2025,"added: group GT, post, limit_close=0",29.0
+2025,"added: group GT, post, limit_close=1",4.0
+2025,"added: group GC, pre, limit_close=0",61.0
+2025,"added: group GC, pre, limit_close=1",11.0
+2025,"added: group GC, post, limit_close=0",48.0
+2025,"added: group GC, post, limit_close=1",2.0
+2024,events in old window sample (H3),27887.0
+2024,"events with valid next open, same period (all events)",29201.0
+2024,old-sample events missing from new sample (should be 0),0.0
+2024,added events (new minus old),1314.0
+2024,max |y_on old - y_on new| on common events (should be 0),0.0
+2024,"added: group MT, pre, limit_close=0",0.0
+2024,"added: group MT, pre, limit_close=1",167.0
+2024,"added: group MT, post, limit_close=0",8.0
+2024,"added: group MT, post, limit_close=1",149.0
+2024,"added: group MC, pre, limit_close=0",119.0
+2024,"added: group MC, pre, limit_close=1",44.0
+2024,"added: group MC, post, limit_close=0",328.0
+2024,"added: group MC, post, limit_close=1",158.0
+2024,"added: group GT, pre, limit_close=0",45.0
+2024,"added: group GT, pre, limit_close=1",7.0
+2024,"added: group GT, post, limit_close=0",26.0
+2024,"added: group GT, post, limit_close=1",0.0
+2024,"added: group GC, pre, limit_close=0",94.0
+2024,"added: group GC, pre, limit_close=1",8.0
+2024,"added: group GC, post, limit_close=0",152.0
+2024,"added: group GC, post, limit_close=1",5.0
