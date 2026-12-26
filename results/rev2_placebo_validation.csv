@@ -1,0 +1,106 @@
+year,check,metric,value,count_or_note
+2021,calendar,first trading day / pseudo-event / freeze,2021-01-04 / 2021-07-12 / 2021-07-09,
+2021,calendar,trading days in sample (1 Jan to 24 Dec),238,
+2021,a,"main ST stock-days, whole year (5% limit)",40527,
+2021,a,share of whole-year main ST days with |simple return| > 5.5%,0.000247,10
+2021,a,main ST days with close beyond the rounded 5% limit,3,
+2021,a,share of whole-year main ST days with close beyond the rounded 5% limit,7.4e-05,3
+2021,a,share of whole-year main ST days closing exactly at the 5% limit,0.187184,7586
+2021,a,pre-freeze main ST stock-days,22756,
+2021,a,share of pre-freeze main ST days with |simple return| > 5.5%,0.000439,10
+2021,a,share of pre-freeze main ST days with 5.0% < |return| <= 5.5%,0.100062,2277
+2021,a,pre-freeze main ST days closing beyond the rounded 5% limit,3,
+2021,a,share of pre-freeze main ST days closing exactly at the 5% limit,0.196036,4461
+2021,diag,"non-ST main stock-days (first 60 bars not dropped; ex-date, delisting and gap days excluded)",688613,
+2021,diag,share of non-ST main days with |simple return| > 5.5%,0.066747,45963
+2021,diag,non-ST main days closing exactly at a rounded 5% limit (undetected-ST signature),2443,
+2021,diag,"main stock-days with a gap in bars, excluded",414,
+2021,c,main-board ST stocks at freeze (expected ~ no fixed value; compare with the 2024 placebo),168,
+2021,c,  Shanghai,79,
+2021,c,  Shenzhen,89,
+2021,c,growth-board ST stocks at freeze (incl. STAR),22,
+2021,c,  of which STAR (688/689),0,
+2021,groups,MT (main ST at freeze) / eligible / matched,168,161 / 161
+2021,groups,MC (main never ST) / eligible / matched,2873,2763 / 805
+2021,groups,GT (growth ST at freeze) / eligible / matched,22,22 / 22
+2021,groups,GC (growth never ST) / eligible / matched,1438,1108 / 110
+2021,balance,"largest |standardised difference| treated vs matched controls, across the four features",1.1301,
+2021,panel,panel rows,255591,stocks 1098
+2021,decision,inclusion rule (B1): beyond-limit share < 0.5% of main ST days AND >= 15 eligible GT stocks,INCLUDE,beyond share 7.4e-05; eligible GT 22
+2021,universe,codes with bars in the year (sample universe),4610,"from stock list 4610, announcement-only 0"
+2021,universe,codes whose last bar is before the last trading day of the year (ceased or suspended),25,announcement-only 0
+2021,universe,codes with a full announcement list (2020-2023),1239,
+2021,failures,"failed bar requests (all years, see failed_bars_<Y>.csv)",0,retried twice; not imputed
+2021,failures,failed announcement-list requests (2020-2023),0,not imputed; codes without a list have no ST spells
+2021,failures,failed keyword-search requests (2020-2023),0,month/keyword pages that failed
+2022,calendar,first trading day / pseudo-event / freeze,2022-01-04 / 2022-07-11 / 2022-07-08,
+2022,calendar,trading days in sample (1 Jan to 24 Dec),237,
+2022,a,"main ST stock-days, whole year (5% limit)",30696,
+2022,a,share of whole-year main ST days with |simple return| > 5.5%,0.000489,15
+2022,a,main ST days with close beyond the rounded 5% limit,11,
+2022,a,share of whole-year main ST days with close beyond the rounded 5% limit,0.000358,11
+2022,a,share of whole-year main ST days closing exactly at the 5% limit,0.174616,5360
+2022,a,pre-freeze main ST stock-days,17466,
+2022,a,share of pre-freeze main ST days with |simple return| > 5.5%,0.000802,14
+2022,a,share of pre-freeze main ST days with 5.0% < |return| <= 5.5%,0.097962,1711
+2022,a,pre-freeze main ST days closing beyond the rounded 5% limit,11,
+2022,a,share of pre-freeze main ST days closing exactly at the 5% limit,0.191,3336
+2022,diag,"non-ST main stock-days (first 60 bars not dropped; ex-date, delisting and gap days excluded)",710487,
+2022,diag,share of non-ST main days with |simple return| > 5.5%,0.072538,51537
+2022,diag,non-ST main days closing exactly at a rounded 5% limit (undetected-ST signature),2983,
+2022,diag,"main stock-days with a gap in bars, excluded",328,
+2022,c,main-board ST stocks at freeze (expected ~ no fixed value; compare with the 2024 placebo),124,
+2022,c,  Shanghai,52,
+2022,c,  Shenzhen,72,
+2022,c,growth-board ST stocks at freeze (incl. STAR),22,
+2022,c,  of which STAR (688/689),2,
+2022,groups,MT (main ST at freeze) / eligible / matched,124,122 / 122
+2022,groups,MC (main never ST) / eligible / matched,2919,2855 / 610
+2022,groups,GT (growth ST at freeze) / eligible / matched,22,22 / 22
+2022,groups,GC (growth never ST) / eligible / matched,1694,1456 / 110
+2022,balance,"largest |standardised difference| treated vs matched controls, across the four features",0.7905,
+2022,panel,panel rows,200034,stocks 864
+2022,decision,inclusion rule (B1): beyond-limit share < 0.5% of main ST days AND >= 15 eligible GT stocks,INCLUDE,beyond share 0.000358; eligible GT 22
+2022,universe,codes with bars in the year (sample universe),4937,"from stock list 4937, announcement-only 0"
+2022,universe,codes whose last bar is before the last trading day of the year (ceased or suspended),47,announcement-only 0
+2022,universe,codes with a full announcement list (2020-2023),1236,
+2022,failures,"failed bar requests (all years, see failed_bars_<Y>.csv)",0,retried twice; not imputed
+2022,failures,failed announcement-list requests (2020-2023),0,not imputed; codes without a list have no ST spells
+2022,failures,failed keyword-search requests (2020-2023),0,month/keyword pages that failed
+2023,calendar,first trading day / pseudo-event / freeze,2023-01-03 / 2023-07-10 / 2023-07-07,
+2023,calendar,trading days in sample (1 Jan to 24 Dec),237,
+2023,a,"main ST stock-days, whole year (5% limit)",24555,
+2023,a,share of whole-year main ST days with |simple return| > 5.5%,0.001466,36
+2023,a,main ST days with close beyond the rounded 5% limit,2,
+2023,a,share of whole-year main ST days with close beyond the rounded 5% limit,8.1e-05,2
+2023,a,share of whole-year main ST days closing exactly at the 5% limit,0.142415,3497
+2023,a,pre-freeze main ST stock-days,13222,
+2023,a,share of pre-freeze main ST days with |simple return| > 5.5%,0.002345,31
+2023,a,share of pre-freeze main ST days with 5.0% < |return| <= 5.5%,0.078127,1033
+2023,a,pre-freeze main ST days closing beyond the rounded 5% limit,2,
+2023,a,share of pre-freeze main ST days closing exactly at the 5% limit,0.167448,2214
+2023,diag,"non-ST main stock-days (first 60 bars not dropped; ex-date, delisting and gap days excluded)",726489,
+2023,diag,share of non-ST main days with |simple return| > 5.5%,0.031155,22634
+2023,diag,non-ST main days closing exactly at a rounded 5% limit (undetected-ST signature),1266,
+2023,diag,"main stock-days with a gap in bars, excluded",213,
+2023,c,main-board ST stocks at freeze (expected ~ no fixed value; compare with the 2024 placebo),106,
+2023,c,  Shanghai,43,
+2023,c,  Shenzhen,63,
+2023,c,growth-board ST stocks at freeze (incl. STAR),26,
+2023,c,  of which STAR (688/689),2,
+2023,groups,MT (main ST at freeze) / eligible / matched,106,106 / 106
+2023,groups,MC (main never ST) / eligible / matched,3022,2966 / 530
+2023,groups,GT (growth ST at freeze) / eligible / matched,26,26 / 26
+2023,groups,GC (growth never ST) / eligible / matched,1864,1699 / 130
+2023,balance,"largest |standardised difference| treated vs matched controls, across the four features",0.5084,
+2023,panel,panel rows,181899,stocks 792
+2023,decision,inclusion rule (B1): beyond-limit share < 0.5% of main ST days AND >= 15 eligible GT stocks,INCLUDE,beyond share 8.1e-05; eligible GT 26
+2023,universe,codes with bars in the year (sample universe),5137,"from stock list 5137, announcement-only 0"
+2023,universe,codes whose last bar is before the last trading day of the year (ceased or suspended),51,announcement-only 0
+2023,universe,codes with a full announcement list (2020-2023),1197,
+2023,failures,"failed bar requests (all years, see failed_bars_<Y>.csv)",0,retried twice; not imputed
+2023,failures,failed announcement-list requests (2020-2023),0,not imputed; codes without a list have no ST spells
+2023,failures,failed keyword-search requests (2020-2023),0,month/keyword pages that failed
+2021,named code,300023 (delisted 2022) has bars in the year,yes,last bar 2021-12-24
+2022,named code,300023 (delisted 2022) has bars in the year,yes,last bar 2022-06-28
+2023,named code,300023 (delisted 2022) has bars in the year,no,no bars in year; expected after its 2022 delisting

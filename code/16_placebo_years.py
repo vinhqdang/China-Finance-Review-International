@@ -732,12 +732,13 @@ def stage_validate():
         write_csv(pd.DataFrame(beyond, columns=["code", "date", "prev_close", "close", "ret_pct"]),
                   pla_dir(y) / f"st_validation_{y}_beyond_limit.csv")
         uni = pd.read_csv(pla_dir(y) / f"universe_{y}.csv", dtype={"code": str})
+        last_td = max(d for d in cal if f"{y}-01-01" <= d <= cfg["end"])  # last trading day of the sample
         last_bar = uni["last_bar_year"].astype(str)
-        ceased = uni[last_bar < cfg["end"]]
+        ceased = uni[last_bar < last_td]
         out.append({"year": y, "check": "universe", "metric": "codes with bars in the year (sample universe)",
                     "value": len(uni), "count_or_note": f"from stock list {int((uni['source'] == 'stock_list').sum())}, "
                                                           f"announcement-only {int((uni['source'] == 'announcement_only').sum())}"})
-        out.append({"year": y, "check": "universe", "metric": "codes whose last bar is before 24 Dec of the year (ceased or suspended)",
+        out.append({"year": y, "check": "universe", "metric": "codes whose last bar is before the last trading day of the year (ceased or suspended)",
                     "value": len(ceased), "count_or_note": f"announcement-only {int((ceased['source'] == 'announcement_only').sum())}"})
         out.append({"year": y, "check": "universe", "metric": "codes with a full announcement list (2020-2023)",
                     "value": int(uni["has_full_list"].sum()), "count_or_note": ""})
@@ -751,9 +752,10 @@ def stage_validate():
     for y in YEARS:
         uni = pd.read_csv(pla_dir(y) / f"universe_{y}.csv", dtype={"code": str})
         hit = uni[uni["code"] == "300023"]
-        out.append({"year": y, "check": "named code", "metric": "300023 in universe (delisted 2022)",
+        out.append({"year": y, "check": "named code", "metric": "300023 (delisted 2022) has bars in the year",
                     "value": "yes" if len(hit) else "no",
-                    "count_or_note": hit["last_bar_year"].iloc[0] if len(hit) else ""})
+                    "count_or_note": ("last bar " + hit["last_bar_year"].iloc[0]) if len(hit) else
+                    "no bars in year; expected after its 2022 delisting"})
     df = pd.DataFrame(out)
     write_csv(df, VALIDATION)
     for y, dec in summary.items():

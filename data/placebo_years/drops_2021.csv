@@ -1,0 +1,8 @@
+item,value
+stock_days_all_bars_in_sample,1035915
+stock_days_outside_matched_sample,775383
+dropped_delisting_arrangement_days,0
+dropped_no_previous_close,3
+dropped_zero_amount,0
+dropped_st_rule_pre_event_non_st,4938
+panel_rows,255591

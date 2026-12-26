@@ -2,7 +2,7 @@
 risk-warning price-limit reform against every placebo year that passes the inclusion rule.
 
 Run from the repository root:
-    python3 code/18_years_all.py [--years 2024 2025] [--out results] [--validation results/rev2_placebo_validation.csv]
+    python3 code/18_years_all.py [--years 2024 2025] [--out results] [--validation results/rev2_inclusion.csv]
                                  [--B 499] [--skip-honest]
 
 Placebo panels (same schema; construction as 11_placebo2024.py)
@@ -813,7 +813,7 @@ def main():
     ap.add_argument("--years", type=int, nargs="+", default=None,
                     help="placebo years to consider (default: every placebo year whose panel exists)")
     ap.add_argument("--out", type=Path, default=ROOT / "results", help="output folder (default results/)")
-    ap.add_argument("--validation", type=Path, default=ROOT / "results" / "rev2_placebo_validation.csv")
+    ap.add_argument("--validation", type=Path, default=ROOT / "results" / "rev2_inclusion.csv")
     ap.add_argument("--B", type=int, default=499, help="bootstrap draws for B6 (plan: 499)")
     ap.add_argument("--skip-honest", action="store_true", help="skip the HonestDiD step (B3)")
     args = ap.parse_args()
