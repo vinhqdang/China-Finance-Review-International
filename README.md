@@ -3,13 +3,13 @@
 Price limits for risk-warning stocks: the 6 July 2026 widening from 5% to 10% on China's main boards.
 
 ## Contents
-- `manuscript/` – anonymised manuscript and title page (Word), text sources and `build.py`
+- `manuscript/` – anonymised manuscript, supplementary material and title page (Word), text sources and `build.py`
 - `docs/` – research design (recorded before estimation), implementation notes and the plan for analyses added after review
 - `code/` – data download, panel construction, analysis and figures
 - `results/` – result tables (CSV) and figures
 - `data/` – derived lists (risk-warning spells, matched groups). Market data are not stored; the scripts download them.
 
-The manuscript notes where the analysis departs from, or adds to, the design. Files in `results/` beginning `rev_` are the later, exploratory analyses; the cross-year checks in `14_years.py` were added after the 2024 placebo result was seen.
+The manuscript notes where the analysis departs from, or adds to, the design. Files in `results/` beginning `rev_` are the later, exploratory analyses; the cross-year checks in `14_years.py` were added after the 2024 placebo result was seen. Files beginning `rev2_` come from the second round (`docs/revision_plan_2.md`), whose rules were fixed before the 2021-2023 placebo years were estimated.
 
 ## Reproduce
 Python 3 with pandas, numpy, scipy, pyfixest, pyarrow, matplotlib, python-docx; pandoc for the Word files. Run from the repository root:
@@ -30,7 +30,14 @@ python code/12_robust.py
 python code/13_earnings.py
 python code/14_years.py
 python code/15_figure_years.py
+python code/16_placebo_years.py all  # 2021-2023 placebo samples; a long download
+python code/17_decomposition_fe.py
+python code/19_inclusion.py
+python code/18_years_all.py         # needs R with HonestDiD 0.2.6 and about 8 GB of memory
+python code/20_figures_years.py
+python code/21_between_logvr.py
 python manuscript/build.py
+python manuscript/build_supplement.py
 ```
 
 The sources are public quotation services with a limited history (daily bars: last 640 per stock; 30-minute bars: last 1,970), so a later download may no longer cover the full sample.

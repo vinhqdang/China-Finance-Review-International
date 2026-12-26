@@ -6,6 +6,8 @@ Adcock, C.J., Ye, C., Yin, S. and Zhang, D. (2019), “Price discovery and volat
 
 Amihud, Y. (2002), “Illiquidity and stock returns: cross-section and time-series effects”, *Journal of Financial Markets*, Vol. 5 No. 1, pp. 31-56, doi: 10.1016/s1386-4181(01)00024-6.
 
+Andersen, T.G., Bollerslev, T., Diebold, F.X. and Labys, P. (2003), “Modeling and Forecasting Realized Volatility”, *Econometrica*, Vol. 71 No. 2, pp. 579-625, doi: 10.1111/1468-0262.00418.
+
 Bildik, R. and Gülay, G. (2006), “Are price limits effective? Evidence from the Istanbul Stock Exchange”, *Journal of Financial Research*, Vol. 29 No. 3, pp. 383-403, doi: 10.1111/j.1475-6803.2006.00185.x.
 
 Bongaerts, D., De Luca, S.D. and Van Achter, M. (2024), “Circuit breakers and market runs”, *Review of Finance*, Vol. 28 No. 6, pp. 1953-1989, doi: 10.1093/rof/rfae029.
@@ -20,7 +22,13 @@ Chen, H., Petukhov, A., Wang, J. and Xing, H. (2024), “The Dark Side of Circui
 
 Chen, T., Gao, Z., He, J., Jiang, W. and Xiong, W. (2019), “Daily price limits and destructive market behavior”, *Journal of Econometrics*, Vol. 208 No. 1, pp. 249-264, doi: 10.1016/j.jeconom.2018.09.014.
 
+China Securities Regulatory Commission (2024a), “Opinions on strictly implementing the delisting system” (in Chinese), 12 April, available at: https://www.csrc.gov.cn/csrc/c100028/c7473605/content.shtml (accessed 26 December 2026).
+
+China Securities Regulatory Commission (2024b), “Questions and answers on recent risk warnings and delistings of listed companies” (in Chinese), 6 June, available at: https://www.sse.com.cn/home/component/news/c/c_20240607_10758533.shtml (accessed 26 December 2026).
+
 Cho, D.D., Russell, J., Tiao, G.C. and Tsay, R. (2003), “The magnet effect of price limits: evidence from high-frequency data on Taiwan Stock Exchange”, *Journal of Empirical Finance*, Vol. 10 No. 1-2, pp. 133-168, doi: 10.1016/s0927-5398(02)00024-5.
+
+Conley, T.G. and Taber, C.R. (2011), “Inference with ‘Difference in Differences’ with a Small Number of Policy Changes”, *Review of Economics and Statistics*, Vol. 93 No. 1, pp. 113-125, doi: 10.1162/rest_a_00049.
 
 Deb, S.S., Kalev, P.S. and Marisetty, V.B. (2010), “Are price limits really bad for equity markets?”, *Journal of Banking & Finance*, Vol. 34 No. 10, pp. 2462-2471, doi: 10.1016/j.jbankfin.2010.04.001.
 
@@ -32,7 +40,11 @@ French, K.R. and Roll, R. (1986), “Stock return variances: The arrival of info
 
 Greenwald, B.C. and Stein, J.C. (1991), “Transactional Risk, Market Crashes, and the Role of Circuit Breakers”, *The Journal of Business*, Vol. 64 No. 4, pp. 443-462, doi: 10.1086/296547.
 
+Hainmueller, J. (2012), “Entropy Balancing for Causal Effects: A Multivariate Reweighting Method to Produce Balanced Samples in Observational Studies”, *Political Analysis*, Vol. 20 No. 1, pp. 25-46, doi: 10.1093/pan/mpr025.
+
 Ho, D.E., Imai, K., King, G. and Stuart, E.A. (2007), “Matching as Nonparametric Preprocessing for Reducing Model Dependence in Parametric Causal Inference”, *Political Analysis*, Vol. 15 No. 3, pp. 199-236, doi: 10.1093/pan/mpl013.
+
+Holm, S. (1979), “A Simple Sequentially Rejective Multiple Test Procedure”, *Scandinavian Journal of Statistics*, Vol. 6 No. 2, pp. 65-70, available at: https://www.jstor.org/stable/4615733.
 
 Hsieh, P.H., Kim, Y.H. and Yang, J.J. (2009), “The magnet effect of price limits: A logit approach”, *Journal of Empirical Finance*, Vol. 16 No. 5, pp. 830-837, doi: 10.1016/j.jempfin.2009.06.002.
 
@@ -78,6 +90,8 @@ Rambachan, A. and Roth, J. (2023), “A More Credible Approach to Parallel Trend
 
 Roth, J. (2022), “Pretest with Caution: Event-Study Estimates after Testing for Parallel Trends”, *American Economic Review: Insights*, Vol. 4 No. 3, pp. 305-322, doi: 10.1257/aeri.20210236.
 
+Santos Silva, J.M.C. and Tenreyro, S. (2006), “The Log of Gravity”, *Review of Economics and Statistics*, Vol. 88 No. 4, pp. 641-658, doi: 10.1162/rest.88.4.641.
+
 Seasholes, M.S. and Wu, G. (2007), “Predictable behavior, profits, and attention”, *Journal of Empirical Finance*, Vol. 14 No. 5, pp. 590-610, doi: 10.1016/j.jempfin.2007.03.002.
 
 Shanghai Stock Exchange (2025), “Public consultation on adjusting the price limit of main-board risk-warning stocks” (in Chinese), 27 June, available at: https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20250627_10783267.shtml (accessed 25 December 2026).
@@ -105,4 +119,3 @@ Wong, K.M., Kong, X.W. and Li, M. (2020), “The magnet effect of circuit breake
 Zhang, X., Li, X., Hao, J. and Li, P. (2023), “Price limit change and magnet effect: The role of investor attention”, *Finance Research Letters*, Vol. 53, 103577, doi: 10.1016/j.frl.2022.103577.
 
 Zhang, X., Wang, Z., Hao, J. and He, F. (2022), “Price limit and stock market quality: Evidence from a quasi-natural experiment in the Chinese stock market”, *Pacific-Basin Finance Journal*, Vol. 74, 101778, doi: 10.1016/j.pacfin.2022.101778.
-
